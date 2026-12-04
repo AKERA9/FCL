@@ -1,0 +1,6 @@
+# Database binary files accidentally in img/
+img/ibdata1
+img/ib_logfile*
+
+# User-uploaded personal files
+uploads/*.pdf
