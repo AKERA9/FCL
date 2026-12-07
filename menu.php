@@ -411,7 +411,7 @@
                                 <div class="mega-menu-column">
                                     <ul>
                                         <li><a href="hot.php">250°C Fire Protection</a></li>
-                                        <li><a href="hot.php">Power Cord</a></li>
+                                        <li><a href="power-cord.php">Power Cord</a></li>
                                     </ul>
                                 </div>
                             </div>
