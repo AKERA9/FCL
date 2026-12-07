@@ -59,4 +59,23 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+
+    // Highlight only the active page's menu item in red
+    const rawFile = window.location.pathname.split('/').pop().toLowerCase();
+    const currentFile = rawFile || 'index.html';
+
+    if (currentFile !== 'index.html' && currentFile !== 'index.php') {
+        document.querySelectorAll('#desktop-main-nav a, #mobile-menu-list a').forEach(link => {
+            const href = (link.getAttribute('href') || '').split('#')[0].split('?')[0].toLowerCase();
+            if (!href || href === '#') return;
+            if (href === currentFile) {
+                link.classList.add('active-nav');
+                const parentMenu = link.closest('li.has-children') || (link.closest('ul.sub-menu') ? link.closest('ul.sub-menu').closest('li') : null);
+                if (parentMenu) {
+                    const topLink = parentMenu.querySelector('a.nav-link');
+                    if (topLink) topLink.classList.add('active-nav');
+                }
+            }
+        });
+    }
 });

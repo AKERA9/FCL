@@ -53,8 +53,14 @@
 }
 
 .main-nav > ul > li > a.nav-link.highlight,
-.main-nav > ul > li > a.nav-link.sale,
-.main-nav > ul > li:hover > a.nav-link {
+.main-nav > ul > li > a.nav-link.sale {
+    color: #333333bf !important;
+}
+
+.main-nav > ul > li > a.nav-link.active-nav,
+.main-nav > ul > li:hover > a.nav-link,
+.main-nav .mega-menu-column ul li a.active-nav,
+.main-nav-mobile ul li a.active-nav {
     color: #E31E24 !important;
 }
 
