@@ -19,26 +19,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
     searchToggle.addEventListener('click', function (e) {
         e.stopPropagation();
-        if (searchContainer.classList.contains('active')) {
-            closeSearch();
-        } else {
+        if (!searchContainer.classList.contains('active')) {
             openSearch();
-        }
-    });
-
-    document.addEventListener('click', function (e) {
-        if (
-            searchContainer.classList.contains('active') &&
-            !searchContainer.contains(e.target) &&
-            !searchToggle.contains(e.target)
-        ) {
+        } else if (document.activeElement !== searchInput) {
+            searchInput.focus();
+        } else {
             closeSearch();
         }
     });
 
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && searchContainer.classList.contains('active')) {
-            closeSearch();
+        if (e.key === 'Escape' && searchResults) {
+            searchResults.style.display = 'none';
         }
     });
 });

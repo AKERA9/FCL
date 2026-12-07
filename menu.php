@@ -398,7 +398,7 @@
         <div class="header-top">
             <div class="logo"><a href="index.php"><img src="img/logo.png" style="width:95px;"/></a></div>
             <div class="header-actions">
-                <div class="search-container" id="desktop-search-container">
+                <div class="search-container active" id="desktop-search-container">
                     <input type="text" id="search-input" placeholder="SEARCH WHAT YOU NEED..."/>
                     <div id="search-results"></div>
                 </div>
@@ -414,7 +414,7 @@
                 <li><a href="Comparison.php" class="nav-link">COMPARISON</a></li>
                 <li><a href="partner.php" class="nav-link">BECAME A PARTNER</a></li>
                 <li><a href="about.php" class="nav-link">ABOUT</a></li>
-                <li class="has-children"><a href="hot.php" class="nav-link">🔥 250<span style="position:relative;bottom:8px;font-size:12px;">o</span>C</a>
+                <li class="has-children"><a href="hot.php" class="nav-link">WIRES &amp; CORDS</a>
                     <div class="mega-menu mega-menu-left">
                         <div class="mega-menu-content">
                             <div class="mega-menu-column">

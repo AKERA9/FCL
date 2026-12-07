@@ -29,7 +29,7 @@
 }
 
 #desktop-search-container.active {
-    width: min(360px, 40vw);
+    width: min(460px, 46vw);
     opacity: 1;
     margin-right: 6px !important;
     overflow: visible;
@@ -77,7 +77,26 @@
     display: block;
 }
 
-/* Left-aligned dropdown for 250C menu */
+/* Black navigation menu bar */
+.main-nav {
+    background-color: #000000 !important;
+}
+
+.main-nav ul li > a.nav-link {
+    color: #ffffff !important;
+}
+
+.main-nav ul li > a.nav-link.highlight,
+.main-nav ul li > a.nav-link.sale,
+.main-nav ul li:hover > a.nav-link {
+    color: #E31E24 !important;
+}
+
+.main-nav ul li:not(:last-child)::after {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Left-aligned dropdown for WIRES & CORDS menu */
 .mega-menu.mega-menu-left {
     left: 0;
     right: auto;
