@@ -198,21 +198,37 @@ Slider End -->
     
     <div class="logo-scroller">
         <div class="logo-scroller__inner">
-            <img src="path/to/your/logo1.png" alt="Brand 1">
-            <img src="path/to/your/logo2.png" alt="Brand 2">
-            <img src="path/to/your/logo3.png" alt="Brand 3">
-            <img src="path/to/your/logo4.png" alt="Brand 4">
-            <img src="path/to/your/logo5.png" alt="Brand 5">
-            <img src="path/to/your/logo6.png" alt="Brand 6">
-            <img src="path/to/your/logo7.png" alt="Brand 7">
+            <img src="img/brands/polycab.png" alt="Polycab">
+            <img src="img/brands/bajaj.png" alt="Bajaj Electricals">
+            <img src="img/brands/crompton.png" alt="Crompton">
+            <img src="img/brands/goldmedal.png" alt="Goldmedal">
+            <img src="img/brands/rrkabel.png" alt="RR Kabel">
+            <img src="img/brands/orient.png" alt="Orient Electric">
+            <img src="img/brands/fybros.png" alt="Fybros">
+            <img src="img/brands/girish.png" alt="Girish">
+            <img src="img/brands/usha.png" alt="Usha">
+            <img src="img/brands/cs-electric.png" alt="C&amp;S Electric">
+            <img src="img/brands/pritam.png" alt="Pritam">
+            <img src="img/brands/havells.png" alt="Havells">
+            <img src="img/brands/anchor.png" alt="Anchor by Panasonic">
+            <img src="img/brands/maru.png" alt="Maru">
+            <img src="img/brands/siemens.png" alt="Siemens">
 
-            <img src="path/to/your/logo1.png" alt="Brand 1">
-            <img src="path/to/your/logo2.png" alt="Brand 2">
-            <img src="path/to/your/logo3.png" alt="Brand 3">
-            <img src="path/to/your/logo4.png" alt="Brand 4">
-            <img src="path/to/your/logo5.png" alt="Brand 5">
-            <img src="path/to/your/logo6.png" alt="Brand 6">
-            <img src="path/to/your/logo7.png" alt="Brand 7">
+            <img src="img/brands/polycab.png" alt="Polycab">
+            <img src="img/brands/bajaj.png" alt="Bajaj Electricals">
+            <img src="img/brands/crompton.png" alt="Crompton">
+            <img src="img/brands/goldmedal.png" alt="Goldmedal">
+            <img src="img/brands/rrkabel.png" alt="RR Kabel">
+            <img src="img/brands/orient.png" alt="Orient Electric">
+            <img src="img/brands/fybros.png" alt="Fybros">
+            <img src="img/brands/girish.png" alt="Girish">
+            <img src="img/brands/usha.png" alt="Usha">
+            <img src="img/brands/cs-electric.png" alt="C&amp;S Electric">
+            <img src="img/brands/pritam.png" alt="Pritam">
+            <img src="img/brands/havells.png" alt="Havells">
+            <img src="img/brands/anchor.png" alt="Anchor by Panasonic">
+            <img src="img/brands/maru.png" alt="Maru">
+            <img src="img/brands/siemens.png" alt="Siemens">
         </div>
     </div>
 </section>
