@@ -400,10 +400,7 @@
                 <div id="search-results"></div>
             </div>
             <div class="header-actions">
-                <div class="about"><img src="img/india.jpg" style="width: 14px;margin-right: 4px;margin-top: -3px;"/>INR <i class="fa-solid fa-chevron-down"></i></div>
-                <div class="about"><i class="fa-regular fa-clock"></i></div>
                 <div class="user"><i class="fa-regular fa-user"></i></div>
-                <button class="claim-button cart">SELCTED CART ITEM <i class="fa-solid fa-cart-shopping"></i></button>
             </div>
         </div>
         <nav class="main-nav" id="desktop-main-nav">
