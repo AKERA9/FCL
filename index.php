@@ -56,7 +56,25 @@
 
 </div>
 Slider End -->
-<img src="img/gif.gif" style="width:100%"/>
+<section class="hero-showcase">
+    <div class="hero-showcase-inner">
+        <div class="hero-content">
+            <span class="hero-eyebrow">FCL Wire &amp; Cable &bull; Estd. 1987</span>
+            <h1>Your Connection To A Safer Future</h1>
+            <p>99.97% Pure Copper &bull; Fire Protection Up to 250&deg;C &bull; Built for Every Generation</p>
+        </div>
+    </div>
+</section>
+<div class="hero-enquiry-wrap">
+    <div class="hero-enquiry-card">
+        <div>
+            <p class="hero-enquiry-top">Protect your loved ones with extra safety with FCL Wires</p>
+            <h2>Got a query?</h2>
+            <p class="hero-enquiry-sub">Click on enquiry button and we'll get back to you</p>
+        </div>
+        <a href="partner.php" class="hero-enquiry-btn">Enquire now</a>
+    </div>
+</div>
 <style>
     .section-title {
       font-weight: 700;
@@ -464,6 +482,8 @@ Ready inventory + priority shipping = No delay in your supply chain</p>
 }
 </style>
 
+
+<img src="img/gif.gif" style="width:100%; display:block;"/>
 
 </main>
     <!-- Bootstrap JS -->
