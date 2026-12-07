@@ -45,7 +45,8 @@
     }
 
     .main-nav > ul > li > a.nav-link {
-        color: #333333bf !important;
+        color: #111111 !important;
+        font-weight: 700 !important;
         padding: 14px 9px !important;
         font-size: 11.5px !important;
         white-space: nowrap;
@@ -54,7 +55,8 @@
 
 .main-nav > ul > li > a.nav-link.highlight,
 .main-nav > ul > li > a.nav-link.sale {
-    color: #333333bf !important;
+    color: #111111 !important;
+    font-weight: 700 !important;
 }
 
 .main-nav > ul > li > a.nav-link.active-nav,
@@ -65,8 +67,21 @@
 }
 
 .main-nav > ul > li:not(:last-child)::after {
-    background-color: #e5e5e5 !important;
-    height: 14px !important;
+    background-color: #b8b8b8 !important;
+    width: 1.5px !important;
+    height: 15px !important;
+}
+
+/* Collapse red scrolling ticker bar on scroll so it does not stay fixed */
+.ticker-bar {
+    max-height: 40px;
+    overflow: hidden;
+    transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+
+.site-header.is-scrolled .ticker-bar {
+    max-height: 0;
+    opacity: 0;
 }
 
 /* Dropdown indicator arrow on menu items with submenus */
@@ -153,7 +168,7 @@
     margin: 0 !important;
     right: 0 !important;
     background-color: transparent !important;
-    border-bottom: 1.5px solid #333;
+    border-bottom: 2px solid #111111 !important;
     overflow: hidden;
     pointer-events: none;
     transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin-right 0.35s ease;

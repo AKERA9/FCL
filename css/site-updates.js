@@ -78,4 +78,14 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+
+    // Hide red ticker bar when scrolling down so it does not stay fixed
+    const siteHeader = document.querySelector('.site-header');
+    if (siteHeader) {
+        const toggleScrollHeader = () => {
+            siteHeader.classList.toggle('is-scrolled', window.scrollY > 30);
+        };
+        toggleScrollHeader();
+        window.addEventListener('scroll', toggleScrollHeader, { passive: true });
+    }
 });
