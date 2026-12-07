@@ -176,20 +176,44 @@ Slider End -->
 }
   </style>
 
-<div class="category-grid-container">
-    <div class="category-grid">
-        <a href="#" class="grid-card card-perfumes"><img src="img/1st.png" alt="Delhi Store" width="100%"></a>
-        <a href="#" class="grid-card card-sneakers"><img src="img/slidfirst2.png" alt="Delhi Store" width="100%"></a>
-        <a href="#" class="grid-card card-caps"><img src="img/1st.png" alt="Delhi Store" width="100%"></a>
-        <a href="#" class="grid-card card-watches"><img src="img/third.png" alt="Delhi Store" width="100%"></a>
-        <a href="#" class="grid-card card-handbags"><img src="img/third.png" alt="Delhi Store" width="100%"></a>
-        <a href="#" class="grid-card card-bottomwear"><img src="img/third.png" alt="Delhi Store" width="100%"></a>
-        <a href="#" class="grid-card card-tees"><img src="img/third.png" alt="Delhi Store" width="100%"></a>
-        <a href="#" class="grid-card card-glasses"><img src="img/1st.png" alt="Delhi Store" width="100%"></a>
-        <a href="#" class="grid-card card-totes"><img src="img/2nd.png" alt="Delhi Store" width="100%"></a>
-        <a href="#" class="grid-card card-wallets"><img src="img/third.png" alt="Delhi Store" width="100%"></a>
+<section class="fcl-bento-section">
+    <div class="fcl-bento-heading">
+        <h2>Explore FCL</h2>
     </div>
-</div>
+    <div class="fcl-bento-grid">
+        <!-- Box 1: Sparkshield+ (Tall Left Feature Box) -->
+        <a href="hot.php" class="bento-card bento-sparkshield bento-col-5 bento-row-2">
+            <div>
+                <span class="bento-tag">Patented Safety Tech</span>
+                <h3 class="bento-title">SPARKSHIELD+</h3>
+                <p class="bento-desc">99.97% Pure Copper with fire protection up to 250&deg;C &amp; registered smart-pull packaging.</p>
+            </div>
+            <img src="img/sparkshield-box.png" alt="FCL Sparkshield+ Wire Coil &amp; Box" class="bento-product-img">
+        </a>
+
+        <!-- Box 2: 40 Years (Top Right Wide Box) -->
+        <a href="about.php" class="bento-card bento-years bento-col-7">
+            <div class="bento-years-left">
+                <span class="bento-big-num">40</span>
+                <span class="bento-big-label">Years</span>
+            </div>
+            <div class="bento-years-right">
+                <span class="bento-tag">Since 1987</span>
+                <h3 class="bento-title">40 Years of Trust</h3>
+                <p class="bento-desc">Har Peedhi Ka Bharosa, Har Ghar Ki Suraksha &mdash; nearly four decades of BIS-certified engineering.</p>
+            </div>
+        </a>
+
+        <!-- Box 3: Plant (Bottom Right Wide Box) -->
+        <a href="about.php" class="bento-card bento-plant bento-col-7">
+            <div class="bento-plant-content">
+                <span class="bento-tag">Faridabad, Haryana</span>
+                <h3 class="bento-title">Manufacturing Plant</h3>
+                <p class="bento-desc">State-of-the-art wire drawing, annealing, and strict quality testing facilities in India.</p>
+            </div>
+        </a>
+    </div>
+</section>
 
 <section class="brand-section">
     <p class="pre-heading">THEY LOVE US</p>
