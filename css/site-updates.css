@@ -464,7 +464,7 @@
 
 /* Card 1: Sparkshield+ (Tall featured product card) */
 .bento-sparkshield {
-    background: linear-gradient(155deg, #f4f6f4 0%, #e6ece7 100%);
+    background: linear-gradient(155deg, #f4f6f4 0%, #eaeceb 100%);
     color: #111111;
     min-height: 465px;
 }
@@ -487,99 +487,112 @@
     filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.14));
 }
 
-/* Card 2: 40 Years Heritage (Wide dark-accent card) */
+/* Card 2: 40 Years Heritage (Clean light card matching product card style) */
 .bento-years {
-    background: linear-gradient(125deg, #121212 0%, #262626 100%);
-    color: #ffffff;
+    background: linear-gradient(145deg, #f5f5f5 0%, #eaeaea 100%);
+    color: #111111;
     flex-direction: row;
     align-items: center;
-    gap: 24px;
-    min-height: 235px;
-}
-
-.bento-years::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url('../img/wire4.png');
-    background-size: cover;
-    background-position: center;
-    opacity: 0.18;
-    pointer-events: none;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 224px;
 }
 
 .bento-years-left {
-    position: relative;
-    z-index: 1;
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+}
+
+.bento-years .bento-tag {
+    background-color: #fde8e9;
+    color: #E31E24;
+}
+
+.bento-years .bento-desc {
+    color: #555555;
+}
+
+.bento-years-emblem {
+    flex: 0 0 185px;
+    height: 155px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e6e6e6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding-right: 24px;
-    border-right: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
 }
 
 .bento-big-num {
     display: block;
-    font-size: clamp(54px, 5vw, 72px);
+    font-size: 62px;
     font-weight: 900;
-    line-height: 0.95;
+    line-height: 0.92;
     color: #E31E24;
+    letter-spacing: -2px;
 }
 
 .bento-big-label {
     display: block;
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
+    font-weight: 800;
+    letter-spacing: 3.5px;
     text-transform: uppercase;
-    color: #f4d03f;
+    color: #1a1a1a;
+    margin-top: 6px;
+}
+
+.bento-big-sub {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #c99712;
     margin-top: 4px;
 }
 
-.bento-years-right {
-    position: relative;
-    z-index: 1;
-    flex: 1 1 auto;
-}
-
-.bento-years .bento-tag {
-    background-color: rgba(244, 208, 63, 0.18);
-    color: #f4d03f;
-}
-
-.bento-years .bento-desc {
-    color: #d6d6d6;
-}
-
-/* Card 3: Plant (Industrial showcase card) */
+/* Card 3: Plant (Clean light card with framed plant photo on the right) */
 .bento-plant {
-    background-color: #161616;
-    color: #ffffff;
-    justify-content: flex-end;
-    min-height: 210px;
-}
-
-.bento-plant::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(90deg, rgba(12, 12, 12, 0.88) 0%, rgba(12, 12, 12, 0.55) 55%, rgba(12, 12, 12, 0.25) 100%), url('../img/1st.png');
-    background-size: cover;
-    background-position: center;
-    pointer-events: none;
+    background: linear-gradient(145deg, #f5f5f5 0%, #eaeaea 100%);
+    color: #111111;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 224px;
 }
 
 .bento-plant-content {
-    position: relative;
-    z-index: 1;
+    flex: 1 1 auto;
 }
 
 .bento-plant .bento-tag {
-    background-color: rgba(255, 255, 255, 0.16);
-    color: #ffffff;
+    background-color: #fde8e9;
+    color: #E31E24;
 }
 
 .bento-plant .bento-desc {
-    color: #e0e0e0;
+    color: #555555;
+}
+
+.bento-plant-img-wrap {
+    flex: 0 0 215px;
+    height: 160px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+.bento-plant-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 @media (max-width: 960px) {
@@ -606,17 +619,17 @@
     .bento-card {
         padding: 20px;
     }
-    .bento-years {
+    .bento-years,
+    .bento-plant {
         flex-direction: column;
         align-items: flex-start;
-        gap: 14px;
+        gap: 16px;
     }
-    .bento-years-left {
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-        padding-right: 0;
-        padding-bottom: 12px;
-        text-align: left;
+    .bento-years-emblem,
+    .bento-plant-img-wrap {
+        width: 100%;
+        flex: none;
+        height: 170px;
     }
 }
 

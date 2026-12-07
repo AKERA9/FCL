@@ -194,13 +194,14 @@ Slider End -->
         <!-- Box 2: 40 Years (Top Right Wide Box) -->
         <a href="about.php" class="bento-card bento-years bento-col-7">
             <div class="bento-years-left">
-                <span class="bento-big-num">40</span>
-                <span class="bento-big-label">Years</span>
-            </div>
-            <div class="bento-years-right">
                 <span class="bento-tag">Since 1987</span>
                 <h3 class="bento-title">40 Years of Trust</h3>
                 <p class="bento-desc">Har Peedhi Ka Bharosa, Har Ghar Ki Suraksha &mdash; nearly four decades of BIS-certified engineering.</p>
+            </div>
+            <div class="bento-years-emblem">
+                <span class="bento-big-num">40</span>
+                <span class="bento-big-label">Years</span>
+                <span class="bento-big-sub">ESTD. 1987</span>
             </div>
         </a>
 
@@ -210,6 +211,9 @@ Slider End -->
                 <span class="bento-tag">Faridabad, Haryana</span>
                 <h3 class="bento-title">Manufacturing Plant</h3>
                 <p class="bento-desc">State-of-the-art wire drawing, annealing, and strict quality testing facilities in India.</p>
+            </div>
+            <div class="bento-plant-img-wrap">
+                <img src="img/plant-clean.jpg" alt="FCL Manufacturing Plant Faridabad">
             </div>
         </a>
     </div>
