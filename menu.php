@@ -397,6 +397,41 @@
     <header class="site-header">
         <div class="header-top">
             <div class="logo"><a href="index.php"><img src="img/logo.png" style="width:95px;"/></a></div>
+            <nav class="main-nav" id="desktop-main-nav">
+                <ul>
+                    <li><a href="#" class="nav-link highlight">WHAT'S NEW</a></li>
+                    <li><a href="#" class="nav-link">AMBASSADOR</a></li>
+                    <li><a href="#" class="nav-link">CAREER</a></li>
+                    <li><a href="Comparison.php" class="nav-link">COMPARISON</a></li>
+                    <li><a href="partner.php" class="nav-link">BECAME A PARTNER</a></li>
+                    <li><a href="about.php" class="nav-link">ABOUT</a></li>
+                    <li class="has-children"><a href="hot.php" class="nav-link">WIRES &amp; CORDS</a>
+                        <div class="mega-menu mega-menu-left">
+                            <div class="mega-menu-content">
+                                <div class="mega-menu-column">
+                                    <ul>
+                                        <li><a href="hot.php">250°C Fire Protection</a></li>
+                                        <li><a href="hot.php">Power Cord</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="blogs.php" class="nav-link">BLOGS</a></li>
+                    <li class="has-children"><a href="#" class="nav-link sale">MORE</a>
+                        <div class="mega-menu">
+                            <div class="mega-menu-content">
+                                <div class="mega-menu-column">
+                                    <ul><li><a href="quiz.php">Quiz</a></li>
+                                        <li><a href="policy.php">Posh Policies</a></li>
+                                        <li><a href="#">Compare Wire</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
             <div class="header-actions">
                 <div class="search-container active" id="desktop-search-container">
                     <input type="text" id="search-input" placeholder="SEARCH WHAT YOU NEED..."/>
@@ -406,41 +441,6 @@
                 <a href="partner.php" class="header-icon-btn support-btn" aria-label="Support" title="Support"><img src="img/sup.png" alt="Support"/></a>
             </div>
         </div>
-        <nav class="main-nav" id="desktop-main-nav">
-            <ul>
-                <li><a href="#" class="nav-link highlight">WHAT'S NEW</a></li>
-                <li><a href="#" class="nav-link">AMBASSADOR</a></li>
-                <li><a href="#" class="nav-link">CAREER</a></li>
-                <li><a href="Comparison.php" class="nav-link">COMPARISON</a></li>
-                <li><a href="partner.php" class="nav-link">BECAME A PARTNER</a></li>
-                <li><a href="about.php" class="nav-link">ABOUT</a></li>
-                <li class="has-children"><a href="hot.php" class="nav-link">WIRES &amp; CORDS</a>
-                    <div class="mega-menu mega-menu-left">
-                        <div class="mega-menu-content">
-                            <div class="mega-menu-column">
-                                <ul>
-                                    <li><a href="hot.php">250°C Fire Protection</a></li>
-                                    <li><a href="hot.php">Power Cord</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </li>
-                <li><a href="blogs.php" class="nav-link">BLOGS</a></li>
-                <li class="has-children"><a href="#" class="nav-link sale">MORE</a>
-				    <div class="mega-menu">
-                        <div class="mega-menu-content">
-                            <div class="mega-menu-column">
-								<ul><li><a href="quiz.php">Quiz</a></li>
-									<li><a href="policy.php">Posh Policies</a></li>
-									<li><a href="#">Compare Wire</a></li>
-								</ul>
-							</div>
-                        </div>
-                    </div>
-				</li>
-            </ul>
-        </nav>
         
         <div class="mobile-header">
             <div class="left-icons">
