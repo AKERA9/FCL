@@ -1,4 +1,4 @@
-/* Single-row white header, open transparent search, support icon, WIRES & CORDS menu, and WhatsApp button */
+/* Single-row white header, open transparent search, support icon, WIRES & CORDS dropdown, and WhatsApp button */
 
 @media (min-width: 753px) {
     body {
@@ -41,7 +41,7 @@
     justify-content: center;
 }
 
-.main-nav ul {
+.main-nav > ul {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -51,22 +51,96 @@
     letter-spacing: 0.9px !important;
 }
 
-.main-nav ul li > a.nav-link {
+.main-nav > ul > li > a.nav-link {
     color: #333333bf !important;
     padding: 14px 11px !important;
     font-size: 12px !important;
     white-space: nowrap;
 }
 
-.main-nav ul li > a.nav-link.highlight,
-.main-nav ul li > a.nav-link.sale,
-.main-nav ul li:hover > a.nav-link {
+.main-nav > ul > li > a.nav-link.highlight,
+.main-nav > ul > li > a.nav-link.sale,
+.main-nav > ul > li:hover > a.nav-link {
     color: #E31E24 !important;
 }
 
-.main-nav ul li:not(:last-child)::after {
+.main-nav > ul > li:not(:last-child)::after {
     background-color: #e5e5e5 !important;
     height: 14px !important;
+}
+
+/* Dropdown indicator arrow on menu items with submenus */
+.main-nav > ul > li.has-children > a.nav-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+}
+
+.main-nav > ul > li.has-children > a.nav-link::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-right: 1.6px solid currentColor;
+    border-bottom: 1.6px solid currentColor;
+    transform: rotate(45deg) translateY(-1px);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.main-nav > ul > li.has-children:hover > a.nav-link::after {
+    transform: rotate(225deg) translateY(-1px);
+}
+
+/* Fix dropdown vertical stack & clean styling */
+.main-nav .mega-menu {
+    padding: 6px 0 !important;
+    min-width: 195px;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+.main-nav .mega-menu.mega-menu-left {
+    left: 0;
+    right: auto;
+}
+
+.main-nav .mega-menu-column ul {
+    display: block !important;
+    list-style: none !important;
+    letter-spacing: normal !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.main-nav .mega-menu-column ul li {
+    display: block !important;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.main-nav .mega-menu-column ul li:last-child {
+    border-bottom: none;
+}
+
+.main-nav .mega-menu-column ul li::after {
+    display: none !important;
+}
+
+.main-nav .mega-menu-column ul li a {
+    display: block !important;
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    color: #333333 !important;
+    white-space: nowrap;
+    line-height: 1.4 !important;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.main-nav .mega-menu-column ul li a:hover {
+    color: #E31E24 !important;
+    background-color: #fafafa;
+    padding: 10px 16px !important;
 }
 
 /* Transparent search bar open by default on the left of search icon */
@@ -141,14 +215,6 @@
     display: block;
 }
 
-/* Left-aligned dropdown for WIRES & CORDS menu */
-.mega-menu.mega-menu-left {
-    left: 0;
-    right: auto;
-    min-width: 185px;
-    white-space: nowrap;
-}
-
 /* Floating WhatsApp button at bottom-right */
 .whatsapp-float {
     position: fixed;
@@ -183,10 +249,10 @@
     .header-top .logo img {
         width: 112px !important;
     }
-    .main-nav ul {
+    .main-nav > ul {
         letter-spacing: 0.4px !important;
     }
-    .main-nav ul li > a.nav-link {
+    .main-nav > ul > li > a.nav-link {
         font-size: 11px !important;
         padding: 12px 7px !important;
     }
@@ -196,7 +262,7 @@
 }
 
 @media (max-width: 1024px) and (min-width: 753px) {
-    .main-nav ul li > a.nav-link {
+    .main-nav > ul > li > a.nav-link {
         font-size: 10px !important;
         padding: 10px 5px !important;
     }
