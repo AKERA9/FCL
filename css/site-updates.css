@@ -369,7 +369,13 @@
     color: #ffffff;
 }
 
-/* WE ARE EVERYWHERE brand partner logo scroller */
+/* WE ARE EVERYWHERE / Trusted by the Brands You Trust heading & brand partner logo scroller */
+.brand-section .main-heading {
+    font-size: clamp(2rem, 4.8vw, 3.6rem) !important;
+    margin: 4px 0 12px 0 !important;
+    line-height: 1.15;
+}
+
 .logo-scroller__inner {
     align-items: center;
     gap: 28px;
