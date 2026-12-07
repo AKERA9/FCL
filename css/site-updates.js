@@ -34,15 +34,14 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Power Cord page interactive tabs and configuration cards
+    // Power Cord page interactive tabs and "View Full Specifications" buttons
     const pcTabs = document.querySelectorAll('.pc-tab-btn');
-    const pcCards = document.querySelectorAll('.pc-card[data-spec]');
+    const pcLinks = document.querySelectorAll('.pc-card-link[data-spec]');
     const pcPanels = document.querySelectorAll('.pc-tab-panel');
     const pcDetails = document.getElementById('pc-details');
 
     function activateSpec(specId) {
         pcTabs.forEach(btn => btn.classList.toggle('active', btn.dataset.spec === specId));
-        pcCards.forEach(card => card.classList.toggle('is-selected', card.dataset.spec === specId));
         pcPanels.forEach(panel => panel.classList.toggle('active', panel.id === 'spec-' + specId));
     }
 
@@ -51,9 +50,9 @@ document.addEventListener('DOMContentLoaded', function () {
             btn.addEventListener('click', () => activateSpec(btn.dataset.spec));
         });
 
-        pcCards.forEach(card => {
-            card.addEventListener('click', () => {
-                activateSpec(card.dataset.spec);
+        pcLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                activateSpec(link.dataset.spec);
                 if (pcDetails) {
                     pcDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
