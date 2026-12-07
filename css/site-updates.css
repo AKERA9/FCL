@@ -1,0 +1,131 @@
+/* Shared header, animated search, support icon, 250C menu, and WhatsApp button styles */
+
+.header-top .logo img {
+    width: 170px !important;
+    height: auto;
+    display: block;
+}
+
+.mobile-header .logo img {
+    width: 135px !important;
+    height: auto;
+    display: block;
+}
+
+/* Remove grey background from search bar and animate leftward from search icon */
+#desktop-search-container {
+    position: relative;
+    flex: 0 0 auto !important;
+    flex-grow: 0 !important;
+    width: 0;
+    opacity: 0;
+    margin: 0 !important;
+    right: 0 !important;
+    background-color: transparent !important;
+    border-bottom: 1.5px solid #333;
+    overflow: hidden;
+    pointer-events: none;
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin-right 0.35s ease;
+}
+
+#desktop-search-container.active {
+    width: min(360px, 40vw);
+    opacity: 1;
+    margin-right: 6px !important;
+    overflow: visible;
+    pointer-events: auto;
+}
+
+#desktop-search-container #search-input {
+    width: 100%;
+    padding: 8px 4px;
+    background-color: transparent !important;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+/* Borderless search & support icon buttons */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-icon-btn {
+    border: none !important;
+    background: transparent !important;
+    padding: 4px !important;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.header-icon-btn:hover {
+    opacity: 0.75;
+    transform: scale(1.06);
+}
+
+.header-icon-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Left-aligned dropdown for 250C menu */
+.mega-menu.mega-menu-left {
+    left: 0;
+    right: auto;
+    min-width: 185px;
+    white-space: nowrap;
+}
+
+/* Floating WhatsApp button at bottom-right */
+.whatsapp-float {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #25D366;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    z-index: 1050;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+    color: #ffffff;
+}
+
+@media (max-width: 900px) and (min-width: 753px) {
+    .header-top .logo img {
+        width: 135px !important;
+    }
+    #desktop-search-container.active {
+        width: min(240px, 34vw);
+    }
+}
+
+@media (max-width: 752px) {
+    .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+    }
+}

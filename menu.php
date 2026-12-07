@@ -387,6 +387,8 @@
             padding:10px 16px;
         }
     </style>
+    <link rel="stylesheet" href="css/site-updates.css">
+    <script src="css/site-updates.js" defer></script>
 </head>
 <body>
     
@@ -395,12 +397,13 @@
     <header class="site-header">
         <div class="header-top">
             <div class="logo"><a href="index.php"><img src="img/logo.png" style="width:95px;"/></a></div>
-            <div class="search-container" id="desktop-search-container">
-                <input type="text" id="search-input" placeholder="SEARCH WHAT YOU NEED..."/>
-                <div id="search-results"></div>
-            </div>
             <div class="header-actions">
-                <div class="user"><i class="fa-regular fa-user"></i></div>
+                <div class="search-container" id="desktop-search-container">
+                    <input type="text" id="search-input" placeholder="SEARCH WHAT YOU NEED..."/>
+                    <div id="search-results"></div>
+                </div>
+                <button type="button" id="desktop-search-toggle" class="header-icon-btn" aria-label="Search" title="Search"><img src="img/search.png" alt="Search"/></button>
+                <a href="partner.php" class="header-icon-btn support-btn" aria-label="Support" title="Support"><img src="img/sup.png" alt="Support"/></a>
             </div>
         </div>
         <nav class="main-nav" id="desktop-main-nav">
@@ -411,7 +414,18 @@
                 <li><a href="Comparison.php" class="nav-link">COMPARISON</a></li>
                 <li><a href="partner.php" class="nav-link">BECAME A PARTNER</a></li>
                 <li><a href="about.php" class="nav-link">ABOUT</a></li>
-                <li><a href="hot.php" class="nav-link">🔥 250<span style="position:relative;bottom:8px;font-size:12px;">o</span>C</a></li>
+                <li class="has-children"><a href="hot.php" class="nav-link">🔥 250<span style="position:relative;bottom:8px;font-size:12px;">o</span>C</a>
+                    <div class="mega-menu mega-menu-left">
+                        <div class="mega-menu-content">
+                            <div class="mega-menu-column">
+                                <ul>
+                                    <li><a href="hot.php">250°C Fire Protection</a></li>
+                                    <li><a href="hot.php">Power Cord</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
                 <li><a href="blogs.php" class="nav-link">BLOGS</a></li>
                 <li class="has-children"><a href="#" class="nav-link sale">MORE</a>
 				    <div class="mega-menu">
@@ -493,6 +507,10 @@ display: inline-block;
 </style>
 </div>
     </header>
+
+    <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
 
     <script>
