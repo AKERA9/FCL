@@ -59,21 +59,20 @@ Slider End -->
 <section class="hero-showcase">
     <div class="hero-showcase-inner">
         <div class="hero-content">
-            <span class="hero-eyebrow">FCL Wire &amp; Cable &bull; Estd. 1987</span>
-            <h1>Your Connection To A Safer Future</h1>
-            <p>99.97% Pure Copper &bull; Fire Protection Up to 250&deg;C &bull; Built for Every Generation</p>
+            <h1>
+                <span class="hero-line">Any supplier can quote a lower price.</span>
+                <span class="hero-line">How Many can help you release <span class="hero-capital">capital?</span></span>
+            </h1>
         </div>
     </div>
 </section>
 <div class="hero-enquiry-wrap">
-    <div class="hero-enquiry-card">
-        <div>
-            <p class="hero-enquiry-top">Protect your loved ones with extra safety with FCL Wires</p>
-            <h2>Got a query?</h2>
-            <p class="hero-enquiry-sub">Click on enquiry button and we'll get back to you</p>
-        </div>
-        <a href="partner.php" class="hero-enquiry-btn">Enquire now</a>
-    </div>
+    <a href="scale.php" class="hero-enquiry-card hero-enquiry-link">
+        <p class="scale-bar-line">
+            Explore <img src="img/logofcl.png" alt="FCL" class="scale-bar-logo"> <strong class="scale-bar-word">SCALE<sup class="scale-tm">TM</sup></strong> Framework to know how
+        </p>
+        <span class="hero-enquiry-btn">Click Here</span>
+    </a>
 </div>
 <style>
     .section-title {
@@ -177,43 +176,27 @@ Slider End -->
   </style>
 
 <section class="fcl-bento-section">
-    <div class="fcl-bento-heading">
-        <h2>Explore FCL</h2>
-    </div>
     <div class="fcl-bento-grid">
         <!-- Box 1: Sparkshield+ (Tall Left Feature Box) -->
         <a href="hot.php" class="bento-card bento-sparkshield bento-col-5 bento-row-2">
             <div>
-                <span class="bento-tag">Patented Safety Tech</span>
-                <h3 class="bento-title">SPARKSHIELD+</h3>
+                <h3 class="bento-title">Registered Design Packaging. </h3>
                 <p class="bento-desc">99.97% Pure Copper with fire protection up to 250&deg;C &amp; registered smart-pull packaging.</p>
             </div>
             <img src="img/sparkshield-box.png" alt="FCL Sparkshield+ Wire Coil &amp; Box" class="bento-product-img">
+            <h4 class="bento-title bento-sparkshield-label">Sparkshield+</h4>
         </a>
 
-        <!-- Box 2: 40 Years (Top Right Wide Box) -->
+        <!-- Box 2: 40 Years (Top Right Full Image Box) -->
         <a href="about.php" class="bento-card bento-years bento-col-7">
-            <div class="bento-years-left">
-                <span class="bento-tag">Since 1987</span>
-                <h3 class="bento-title">40 Years of Trust</h3>
-                <p class="bento-desc">Har Peedhi Ka Bharosa, Har Ghar Ki Suraksha &mdash; nearly four decades of BIS-certified engineering.</p>
-            </div>
-            <div class="bento-years-emblem">
-                <span class="bento-big-num">40</span>
-                <span class="bento-big-label">Years</span>
-                <span class="bento-big-sub">ESTD. 1987</span>
-            </div>
+            <img src="img/40-years-excellence.png" alt="40+ Years of Manufacturing Excellence" class="bento-years-full-img">
         </a>
 
         <!-- Box 3: Plant (Bottom Right Wide Box) -->
         <a href="about.php" class="bento-card bento-plant bento-col-7">
             <div class="bento-plant-content">
-                <span class="bento-tag">Faridabad, Haryana</span>
                 <h3 class="bento-title">Manufacturing Plant</h3>
                 <p class="bento-desc">State-of-the-art wire drawing, annealing, and strict quality testing facilities in India.</p>
-            </div>
-            <div class="bento-plant-img-wrap">
-                <img src="img/plant-clean.jpg" alt="FCL Manufacturing Plant Faridabad">
             </div>
         </a>
     </div>
@@ -221,7 +204,7 @@ Slider End -->
 
 <section class="brand-section">
     <p class="pre-heading">THEY LOVE US</p>
-    <h2 class="main-heading">WE ARE EVERYWHERE</h2>
+    <h2 class="main-heading">Trusted by the Brands you trust</h2>
     <p class="sub-heading">FCL Wire & Cable –<span style="font-weight:bold;"> Asia’s #1 Trusted Name in High-Performance Wiring,</span> delivering premium connectivity at the most reliable prices.</p>
     
     <div class="logo-scroller">
@@ -298,11 +281,15 @@ Slider End -->
 }
 
 .brand-section .main-heading {
-    font-family: fantasy; /* इमेज जैसा फॉन्ट */
-    font-size: clamp(3rem, 10vw, 5rem); /* Responsive Font Size */
-    color: #000;
-    margin: -10px 0 10px 0;
+    font-family: fantasy;
+    font-weight: normal;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    color: #1a1a1a;
+    margin: 4px 0 14px 0;
     letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.15;
+    padding: 0 16px;
 }
 
 .brand-section .sub-heading {

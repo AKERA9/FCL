@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCALE Supply Model | FCL Wire &amp; Cable</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --header-height-desktop: 155px;
+            --header-height-mobile: 100px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding-top: 150px;
+            background-color: white;
+        }
+        .site-header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background-color: #ffffff; z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header-top {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 100px;
+        }
+        .logo { font-weight: bold; font-size: 24px; letter-spacing: 2px; }
+        .search-container {
+            position: relative;
+            flex-grow: 1;
+            margin: 0 18px;
+            display: flex;
+            background-color: #f2f2f2;
+            right: 3px;
+        }
+        #search-input {
+            flex-grow: 1;
+            padding: 11px 15px;
+            border: none;
+            background-color: transparent;
+            outline: none;
+        }
+        #search-button {
+            background: transparent;
+            border: none;
+            padding: 0 15px;
+            cursor: pointer;
+            color: #555;
+            font-size: 16px;
+        }
+        #search-results {
+            display: none; position: absolute; top: 110%; left: 0; width: 100%;
+            background-color: white; border: 1px solid #ddd; border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-height: 300px; overflow-y: auto;
+            z-index: 1001;
+        }
+        .suggestion-item {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        .suggestion-item:hover {
+            background-color: #f5f5f5;
+        }
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+        .suggestion-item mark {
+            background-color: #ffe082;
+            font-weight: bold;
+        }
+        .highlight-scroll {
+            transition: background-color 0.3s ease-in-out;
+            background-color: #fffde7 !important;
+            border-radius: 5px;
+        }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .header-actions i { font-size: 14px; cursor: pointer; }
+        .claim-button { background-color: #E31E24;color: #fff;padding: 10px 40px;border:1px solid #e31e24; }
+        .claim-button:hover { background-color: white;color: #e31e24;padding: 10px 40px;border:1px solid #e31e24; }
+        .main-nav {
+            display: flex; justify-content: center; align-items: center;
+            padding: 0 30px;
+        }
+        .main-nav ul { list-style: none; margin: 0; padding: 0; white-space: nowrap; font-size: .875rem; letter-spacing: 2.1px; line-height: 1.25rem; display: flex; font-family: sans-serif; }
+        .main-nav ul li { position: relative; }
+        .main-nav ul li > a.nav-link {
+            display: block; padding: 15px 30px; text-decoration: none;
+            color: #333333bf; font-weight: bold; font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        .main-nav ul li:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            height: 16px;
+            width: 1px;
+            background-color: #eee;
+        }
+        .scrolling-bar {
+            background-color: #e31e24;
+            padding: 5px 0px 5px 0px;
+            overflow: hidden;
+            font-weight: bold;
+            white-space: nowrap;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+        }
+        .main-nav ul li a.highlight, .main-nav ul li a.sale { color: #e31e24; font-weight: bold; }
+        .main-nav ul li:hover > a.nav-link { color: #E31E24; }
+        .mega-menu {
+            display: block;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            position: absolute;
+            top: calc(100% - 1px);
+            right: 0;
+            left: auto;
+            width: min-content;
+            background-color: white;
+            padding: 15px 12px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            z-index: 999;
+            pointer-events: none;
+        }
+        .main-nav ul li.has-children:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .mega-menu-content { display: block; }
+        .mega-menu-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: block;
+        }
+        .mega-menu-column ul li a {
+            border-bottom: none;
+            padding: 8px 0;
+            letter-spacing: normal;
+            font-size: initial;
+            color: #555;
+            text-decoration: none;
+            line-height: 1.5;
+            display: block;
+        }
+        .mega-menu-column ul li a:hover {
+            color: black;
+        }
+        .ticker-bar { background-color: #E31E24;color: #fff;text-align: center;font-size: 13px; }
+        .main-nav-mobile, .mobile-header, .menu-overlay, .dropdown-toggle, .close-menu-btn, .sub-menu {
+            display: none;
+        }
+        #mobile-search-container { display: none; }
+
+        @media (max-width: 752px) {
+            body { padding-top: var(--header-height-mobile); }
+            .header-top, .main-nav { display: none; }
+            .mobile-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px;
+                height: 60px;
+                position: relative;
+                z-index: 100;
+            }
+            .mobile-header .left-icons { display: flex; align-items: center; gap: 15px; }
+            .mobile-header .right-button { display: flex; align-items: center; }
+            .mobile-header .get-app-btn { background-color: transparent; color: #fff; padding: 5px 10px; border: none; }
+            #mobile-search-container {
+                position: absolute; top: 100%; left: 0; width: 100%;
+                background-color: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                padding: 0 15px; box-sizing: border-box;
+                display: flex; flex-direction: column; flex-grow: 1;
+                max-height: 0; overflow: hidden;
+                transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+                z-index: 90;
+            }
+            #mobile-search-container.active { max-height: 250px; padding-top: 10px; padding-bottom: 10px; overflow: visible; }
+            #mobile-search-input { width: 100%; padding: 8px 10px; border: none; border-radius: 5px; outline: none; margin-bottom: 5px; }
+            #mobile-search-results {
+                width: 100%; background-color: white; border: 1px solid #ddd; border-radius: 5px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-height: 150px; overflow-y: auto; z-index: 1002;
+            }
+            .main-nav-mobile {
+                display: block; position: fixed; top: 0; left: -100%;
+                width: 80%; height: 100%; background: white;
+                overflow-y: auto; transition: left 0.4s ease;
+                padding: 20px; box-sizing: border-box; z-index: 1001;
+            }
+            .main-nav-mobile.mobile-active { left: 0; }
+            .main-nav-mobile ul { list-style: none; margin: 0; padding: 0; }
+            .main-nav-mobile ul li { border-bottom: 1px solid #eee; }
+            .main-nav-mobile ul li .menu-item-wrapper { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+            .main-nav-mobile ul li a { text-decoration: none; color: #333; display: block; padding: 15px; }
+            .dropdown-toggle { display: block; cursor: pointer; padding: 15px; font-size: 18px; }
+            .sub-menu { display: block; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; list-style: none; padding-left: 20px; background: #f9f9f9; }
+            .sub-menu.open { max-height: 500px; }
+            .sub-menu a { font-size: 14px !important; font-weight: normal !important; }
+            .menu-overlay.active { display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
+            .close-menu-btn { display: block; position: absolute; top: 10px; right: 15px; font-size: 28px; background: none; border: none; }
+        }
+
+        .scrolling-track { display: inline-block; animation: scroll-left 50s linear infinite; }
+        .scrolling-track span { display: inline-block; color: white; font-size: 12px; padding: 0 13px; }
+        @keyframes scroll-left {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+    <link rel="stylesheet" href="css/site-updates.css">
+    <link rel="stylesheet" href="css/scale.css">
+    <script src="css/site-updates.js" defer></script>
+</head>
+<body>
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <header class="site-header">
+        <div class="header-top">
+            <div class="logo"><a href="index.html"><img src="img/logo.png" style="width:95px;"/></a></div>
+            <nav class="main-nav" id="desktop-main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">HOME</a></li>
+                    <li><a href="#" class="nav-link highlight">WHAT'S NEW</a></li>
+                    <li><a href="#" class="nav-link">AMBASSADOR</a></li>
+                    <li><a href="#" class="nav-link">CAREER</a></li>
+                    <li><a href="partner.html" class="nav-link">BECAME A PARTNER</a></li>
+                    <li><a href="about.html" class="nav-link">ABOUT</a></li>
+                    <li class="has-children"><a href="hot.html" class="nav-link">PRODUCT</a>
+                        <div class="mega-menu mega-menu-left">
+                            <div class="mega-menu-content">
+                                <div class="mega-menu-column">
+                                    <ul>
+                                        <li><a href="hot.html">Housing Wire</a></li>
+                                        <li><a href="power-cord.html">Power Cord</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="blogs.html" class="nav-link">BLOGS</a></li>
+                    <li class="has-children"><a href="#" class="nav-link sale">MORE</a>
+                        <div class="mega-menu">
+                            <div class="mega-menu-content">
+                                <div class="mega-menu-column">
+                                    <ul>
+                                        <li><a href="quiz.html">Quiz</a></li>
+                                        <li><a href="policy.html">Posh Policies</a></li>
+                                        <li><a href="#">Compare Wire</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="search-container active" id="desktop-search-container">
+                    <input type="text" id="search-input" placeholder="SEARCH WHAT YOU NEED..."/>
+                    <div id="search-results"></div>
+                </div>
+                <button type="button" id="desktop-search-toggle" class="header-icon-btn" aria-label="Search" title="Search"><img src="img/search.png" alt="Search"/></button>
+                <a href="partner.html" class="header-icon-btn support-btn" aria-label="Support" title="Support"><img src="img/sup.png" alt="Support"/></a>
+            </div>
+        </div>
+
+        <div class="mobile-header">
+            <div class="left-icons">
+                <img src="img/menu.png" id="hamburger-menu" style="width: 25px;"/>
+                <img src="img/search.png" id="mobile-search-icon" style="width: 23px;"/>
+            </div>
+            <div class="logo"><a href="index.html"><img src="img/logo.png" style="width:135px;"></a></div>
+            <div class="right-button"><a href="partner.html" class="get-app-btn" aria-label="Support"><img src="img/sup.png" style="width: 28px;"/></a></div>
+        </div>
+        <div class="search-container" id="mobile-search-container">
+            <input type="text" id="mobile-search-input" placeholder="SEARCH WHAT YOU NEED..."/>
+            <div id="mobile-search-results"></div>
+        </div>
+
+        <nav class="main-nav-mobile" id="main-nav-menu">
+            <button class="close-menu-btn" id="close-btn">&times;</button>
+            <ul id="mobile-menu-list"></ul>
+        </nav>
+
+        <div class="ticker-bar">
+            <div class="scrolling-bar">
+                <div class="scrolling-track">
+                    <span>ROHS COMPLIANCE</span>
+                    <span>99.97% PURE COPPER</span>
+                    <span>REGISTERED DESIGN PACKAGING</span>
+                    <span>PATENTED TECHNOLOGY</span>
+                    <span>ROHS COMPLIANCE</span>
+                    <span>99.97% PURE COPPER</span>
+                    <span>REGISTERED DESIGN PACKAGING</span>
+                    <span>PATENTED TECHNOLOGY</span>
+                    <span>ROHS COMPLIANCE</span>
+                    <span>99.97% PURE COPPER</span>
+                    <span>REGISTERED DESIGN PACKAGING</span>
+                    <span>PATENTED TECHNOLOGY</span>
+                    <span>ROHS COMPLIANCE</span>
+                    <span>99.97% PURE COPPER</span>
+                    <span>REGISTERED DESIGN PACKAGING</span>
+                    <span>PATENTED TECHNOLOGY</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerMenu = document.getElementById('hamburger-menu');
+            const mainNavMenu = document.getElementById('main-nav-menu');
+            const closeBtn = document.getElementById('close-btn');
+            const overlay = document.getElementById('menu-overlay');
+            const mobileMenuList = document.getElementById('mobile-menu-list');
+            const desktopMainNav = document.getElementById('desktop-main-nav');
+
+            function openMenu() { mainNavMenu.classList.add('mobile-active'); overlay.classList.add('active'); }
+            function closeMenu() { mainNavMenu.classList.remove('mobile-active'); overlay.classList.remove('active'); }
+            if(hamburgerMenu) hamburgerMenu.addEventListener('click', openMenu);
+            if(closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if(overlay) overlay.addEventListener('click', closeMenu);
+
+            function createMobileMenuContent() {
+                mobileMenuList.innerHTML = '';
+                desktopMainNav.querySelectorAll('ul > li').forEach(desktopLi => {
+                    const mobileLi = document.createElement('li');
+                    const desktopLink = desktopLi.querySelector('.nav-link');
+                    if (desktopLink) {
+                        const menuWrapper = document.createElement('div');
+                        menuWrapper.className = 'menu-item-wrapper';
+                        menuWrapper.appendChild(desktopLink.cloneNode(true));
+                        mobileLi.appendChild(menuWrapper);
+                    }
+                    if (desktopLi.classList.contains('has-children')) {
+                        const dropdownToggle = document.createElement('span');
+                        dropdownToggle.className = 'dropdown-toggle';
+                        dropdownToggle.textContent = '+';
+                        mobileLi.querySelector('.menu-item-wrapper').appendChild(dropdownToggle);
+
+                        const subMenu = document.createElement('ul');
+                        subMenu.className = 'sub-menu';
+                        const megaMenuContent = desktopLi.querySelector('.mega-menu-content');
+                        if (megaMenuContent) {
+                            megaMenuContent.querySelectorAll('.mega-menu-column ul li a').forEach(itemLink => {
+                                const subMenuItem = document.createElement('li');
+                                const link = itemLink.cloneNode(true);
+                                link.removeAttribute('style');
+                                subMenuItem.appendChild(link);
+                                subMenu.appendChild(subMenuItem);
+                            });
+                        }
+                        mobileLi.appendChild(subMenu);
+                    }
+                    mobileMenuList.appendChild(mobileLi);
+                });
+                document.querySelectorAll('#mobile-menu-list .dropdown-toggle').forEach(toggle => {
+                    toggle.addEventListener('click', function() {
+                        const subMenu = this.parentElement.nextElementSibling;
+                        if (subMenu) {
+                            subMenu.classList.toggle('open');
+                            this.textContent = subMenu.classList.contains('open') ? '−' : '+';
+                        }
+                    });
+                });
+            }
+
+            const mobileSearchIcon = document.getElementById('mobile-search-icon');
+            const mobileSearchContainer = document.getElementById('mobile-search-container');
+            const mobileSearchInput = document.getElementById('mobile-search-input');
+            const mobileSearchResults = document.getElementById('mobile-search-results');
+
+            if (mobileSearchIcon) {
+                mobileSearchIcon.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    mobileSearchContainer.classList.toggle('active');
+                    if (mobileSearchContainer.classList.contains('active')) {
+                        mobileSearchInput.focus();
+                    } else {
+                        mobileSearchResults.style.display = 'none';
+                        mobileSearchInput.value = '';
+                    }
+                });
+            }
+
+            const searchInputDesktop = document.getElementById('search-input');
+            const searchResultsDesktop = document.getElementById('search-results');
+            let pageContent = [];
+            function indexPage() {
+                pageContent = [];
+                document.querySelector('body').querySelectorAll('h1, h2, h3, h4, p, li, a, span, td').forEach(el => {
+                    if (el.textContent && el.textContent.trim().length > 0 && el.offsetParent !== null) {
+                        pageContent.push({ text: el.textContent, element: el });
+                    }
+                });
+            }
+            function setupSearch(inputEl, resultsEl) {
+                if (!inputEl || !resultsEl) return;
+                inputEl.addEventListener('input', function() {
+                    const query = this.value.trim().toLowerCase();
+                    resultsEl.innerHTML = '';
+                    if (query.length < 3) { resultsEl.style.display = 'none'; return; }
+                    const unique = new Set();
+                    pageContent.forEach(item => {
+                        if (unique.size >= 10) return;
+                        const idx = item.text.toLowerCase().indexOf(query);
+                        if (idx !== -1) {
+                            let s = item.text.substring(Math.max(0, idx - 30), Math.min(item.text.length, idx + query.length + 50));
+                            const hl = s.replace(new RegExp(query, 'gi'), '<mark>$&</mark>');
+                            if (!unique.has(hl)) {
+                                unique.add(hl);
+                                const a = document.createElement('a');
+                                a.className = 'suggestion-item';
+                                a.innerHTML = hl;
+                                a.addEventListener('click', function() {
+                                    item.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    resultsEl.style.display = 'none';
+                                });
+                                resultsEl.appendChild(a);
+                            }
+                        }
+                    });
+                    resultsEl.style.display = resultsEl.children.length ? 'block' : 'none';
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#desktop-search-container') && searchResultsDesktop) {
+                    searchResultsDesktop.style.display = 'none';
+                }
+                if (mobileSearchContainer && !e.target.closest('#mobile-search-container') && !e.target.closest('#mobile-search-icon')) {
+                    mobileSearchContainer.classList.remove('active');
+                    if (mobileSearchResults) mobileSearchResults.style.display = 'none';
+                }
+            });
+
+            createMobileMenuContent();
+            indexPage();
+            setupSearch(searchInputDesktop, searchResultsDesktop);
+            setupSearch(mobileSearchInput, mobileSearchResults);
+        });
+    </script>
+
+    <main class="scale-page">
+        <div class="scale-container">
+            <section class="scale-card" aria-labelledby="scale-title">
+                <h1 id="scale-title" class="scale-heading">
+                    <span class="scale-heading-black">Less inventory.</span>
+                    <span class="scale-heading-red">More room to <span class="scale-brush">SCALE.</span></span>
+                </h1>
+
+                <p class="scale-intro">
+                    SCALE is a proposed collaborative supply model designed around replenishment planning, capital efficiency and production continuity.
+                </p>
+
+                <ul class="scale-list">
+                    <li class="scale-item">
+                        <span class="scale-letter">S</span>
+                        <span class="scale-colon">:</span>
+                        <span class="scale-label">Scheduled Deliveries</span>
+                    </li>
+                    <li class="scale-item">
+                        <span class="scale-letter">C</span>
+                        <span class="scale-colon">:</span>
+                        <span class="scale-label">Capital Optimization</span>
+                    </li>
+                    <li class="scale-item">
+                        <span class="scale-letter">A</span>
+                        <span class="scale-colon">:</span>
+                        <span class="scale-label">Assured Production Support</span>
+                    </li>
+                    <li class="scale-item">
+                        <span class="scale-letter">L</span>
+                        <span class="scale-colon">:</span>
+                        <span class="scale-label">Lean Inventory</span>
+                    </li>
+                    <li class="scale-item">
+                        <span class="scale-letter">E</span>
+                        <span class="scale-colon">:</span>
+                        <span class="scale-label">Emergency Supply Backup</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="scale-cta">
+                <div>
+                    <h2>Ready to Release Capital with FCL SCALE?</h2>
+                    <p>Partner with us to streamline replenishment, cut excess inventory, and keep production moving without delays.</p>
+                </div>
+                <div class="scale-cta-actions">
+                    <a href="partner.html" class="scale-btn-primary">Enquire Now</a>
+                    <a href="index.html" class="scale-btn-secondary">Back to Home</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <img src="fotter.png" style="width:100%"/>
+</body>
+</html>

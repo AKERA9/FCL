@@ -41,14 +41,14 @@
         flex-wrap: nowrap;
         margin: 0;
         padding: 0;
-        letter-spacing: 0.7px !important;
+        letter-spacing: 0.8px !important;
     }
 
     .main-nav > ul > li > a.nav-link {
         color: #111111 !important;
         font-weight: 700 !important;
-        padding: 14px 9px !important;
-        font-size: 11.5px !important;
+        padding: 15px 12px !important;
+        font-size: 13.5px !important;
         white-space: nowrap;
     }
 }
@@ -175,7 +175,7 @@
 }
 
 #desktop-search-container.active {
-    width: clamp(135px, 14vw, 210px);
+    width: clamp(130px, 12.5vw, 190px);
     opacity: 1;
     margin-right: 4px !important;
     overflow: visible;
@@ -234,14 +234,11 @@
 .hero-showcase {
     position: relative;
     width: 100%;
-    min-height: 470px;
+    min-height: 360px;
     display: flex;
     align-items: center;
-    background-color: #f8f8f8;
-    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.78) 34%, rgba(255, 255, 255, 0.08) 65%, rgba(255, 255, 255, 0) 100%), url('../img/hero-banner.jpg');
-    background-size: cover;
-    background-position: right center;
-    background-repeat: no-repeat;
+    justify-content: center;
+    background-color: #f7f7f7;
     overflow: hidden;
 }
 
@@ -249,40 +246,47 @@
     width: 100%;
     max-width: 1240px;
     margin: 0 auto;
-    padding: 48px 36px 84px;
+    padding: 52px 24px 88px;
     box-sizing: border-box;
+    text-align: center;
 }
 
 .hero-content {
-    max-width: 500px;
-}
-
-.hero-eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #E31E24;
-    text-transform: uppercase;
-    margin-bottom: 12px;
+    max-width: none;
+    margin: 0 auto;
+    text-align: center;
 }
 
 .hero-content h1 {
-    margin: 0 0 14px;
-    font-size: clamp(28px, 3.6vw, 44px);
+    margin: 0;
+    font-family: fantasy;
+    font-size: clamp(32px, 4.4vw, 62px);
     line-height: 1.18;
-    font-weight: 700;
+    font-weight: normal;
     color: #1a1a1a;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
     text-transform: uppercase;
 }
 
-.hero-content p {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #444444;
-    font-weight: 500;
+.hero-content h1 .hero-line {
+    display: block;
+    white-space: nowrap;
+}
+
+.hero-content h1 .hero-capital {
+    font-size: 1.26em;
+    line-height: 1;
+    color: #E31E24;
+    animation: capitalColorCycle 1.5s linear infinite;
+}
+
+@keyframes capitalColorCycle {
+    0%   { color: #E31E24; }
+    20%  { color: #0D3B86; }
+    40%  { color: #D97706; }
+    60%  { color: #0F766E; }
+    80%  { color: #7C3AED; }
+    100% { color: #E31E24; }
 }
 
 .hero-enquiry-wrap {
@@ -297,50 +301,61 @@
 .hero-enquiry-card {
     background-color: #efefef;
     border-radius: 10px;
-    padding: 26px 36px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    padding: 22px 36px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
 }
 
-.hero-enquiry-top {
-    margin: 0 0 10px;
-    font-size: 14px;
-    color: #333333;
-    font-weight: 500;
+.hero-enquiry-link {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
 }
 
-.hero-enquiry-card h2 {
-    margin: 0 0 4px;
-    font-size: 20px;
-    font-weight: 700;
-    color: #111111;
-}
-
-.hero-enquiry-sub {
+.scale-bar-line {
     margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 31px;
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: 0.4px;
+    line-height: 1.4;
+}
+
+.scale-bar-logo {
+    height: 33px;
+    width: auto;
+    vertical-align: -5px;
+    display: inline-block;
+    margin: 0 5px;
+}
+
+.scale-bar-word {
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: 0.6px;
+}
+
+.hero-enquiry-card .scale-tm {
     font-size: 14px;
-    color: #444444;
+    font-weight: 700;
+    vertical-align: super;
+    margin-left: 2px;
+    letter-spacing: 0.4px;
 }
 
 .hero-enquiry-btn {
     display: inline-block;
     background-color: #E31E24;
     color: #ffffff !important;
-    padding: 13px 30px;
+    padding: 15px 38px;
     border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.hero-enquiry-btn:hover {
-    background-color: #c2161c;
-    transform: translateY(-1px);
 }
 
 /* Floating WhatsApp button at bottom-right */
@@ -358,15 +373,7 @@
     justify-content: center;
     font-size: 30px;
     text-decoration: none;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     z-index: 1050;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.whatsapp-float:hover {
-    transform: scale(1.08);
-    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
-    color: #ffffff;
 }
 
 /* Creative Adjustable Bento Showcase Section */
@@ -427,13 +434,6 @@
     justify-content: space-between;
     padding: 28px;
     box-sizing: border-box;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.bento-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.11);
 }
 
 .bento-tag {
@@ -484,89 +484,56 @@
     object-fit: contain;
     margin-top: 16px;
     align-self: center;
-    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.14));
 }
 
-/* Card 2: 40 Years Heritage (Clean light card matching product card style) */
-.bento-years {
-    background: linear-gradient(145deg, #f5f5f5 0%, #eaeaea 100%);
-    color: #111111;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    min-height: 224px;
+.bento-sparkshield-label {
+    text-align: right;
+    margin: 4px -18px -16px 0;
 }
 
-.bento-years-left {
-    flex: 1 1 auto;
-}
-
-.bento-years .bento-tag {
-    background-color: #fde8e9;
-    color: #E31E24;
-}
-
-.bento-years .bento-desc {
-    color: #555555;
-}
-
-.bento-years-emblem {
-    flex: 0 0 185px;
-    height: 155px;
-    background: #ffffff;
-    border-radius: 14px;
-    border: 1px solid #e6e6e6;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* Card 2: 40+ Years Full Image Box */
+.bento-card.bento-years {
+    background: transparent;
+    padding: 0;
+    align-items: stretch;
     justify-content: center;
-    text-align: center;
-    padding: 12px;
-    box-sizing: border-box;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    min-height: 224px;
+    max-height: 250px;
 }
 
-.bento-big-num {
+.bento-years-full-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
-    font-size: 62px;
-    font-weight: 900;
-    line-height: 0.92;
-    color: #E31E24;
-    letter-spacing: -2px;
 }
 
-.bento-big-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 3.5px;
-    text-transform: uppercase;
-    color: #1a1a1a;
-    margin-top: 6px;
-}
-
-.bento-big-sub {
-    display: block;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: #c99712;
-    margin-top: 4px;
-}
-
-/* Card 3: Plant (Clean light card with framed plant photo on the right) */
+/* Card 3: Plant (Clean light card with transparent plant background) */
 .bento-plant {
-    background: linear-gradient(145deg, #f5f5f5 0%, #eaeaea 100%);
+    position: relative;
+    background-color: #f3f4f3;
     color: #111111;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    justify-content: flex-start;
     min-height: 224px;
+}
+
+.bento-plant::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('../img/PLANT.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.22;
+    pointer-events: none;
 }
 
 .bento-plant-content {
+    position: relative;
+    z-index: 1;
     flex: 1 1 auto;
 }
 
@@ -576,23 +543,8 @@
 }
 
 .bento-plant .bento-desc {
-    color: #555555;
-}
-
-.bento-plant-img-wrap {
-    flex: 0 0 215px;
-    height: 160px;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-    background-color: #ffffff;
-}
-
-.bento-plant-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    color: #333333;
+    max-width: 520px;
 }
 
 @media (max-width: 960px) {
@@ -619,17 +571,19 @@
     .bento-card {
         padding: 20px;
     }
-    .bento-years,
-    .bento-plant {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
+    .bento-sparkshield-label {
+        margin: 4px -10px -10px 0;
     }
-    .bento-years-emblem,
-    .bento-plant-img-wrap {
-        width: 100%;
-        flex: none;
-        height: 170px;
+    .bento-card.bento-years {
+        padding: 0;
+        min-height: auto;
+        max-height: none;
+    }
+    .bento-years-full-img {
+        height: auto;
+    }
+    .bento-plant {
+        min-height: 190px;
     }
 }
 
@@ -649,7 +603,6 @@
     padding: 10px 18px;
     background-color: #ffffff;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     box-sizing: border-box;
     filter: none !important;
     opacity: 1 !important;
@@ -661,14 +614,14 @@
         gap: 8px;
     }
     .header-top .logo img {
-        width: 135px !important;
+        width: 140px !important;
     }
     .main-nav > ul {
-        letter-spacing: 0.4px !important;
+        letter-spacing: 0.45px !important;
     }
     .main-nav > ul > li > a.nav-link {
-        font-size: 10.5px !important;
-        padding: 12px 6px !important;
+        font-size: 11.5px !important;
+        padding: 12px 7.5px !important;
     }
     #desktop-search-container.active {
         width: 125px;
@@ -677,11 +630,11 @@
 
 @media (max-width: 1024px) and (min-width: 753px) {
     .header-top .logo img {
-        width: 115px !important;
+        width: 120px !important;
     }
     .main-nav > ul > li > a.nav-link {
-        font-size: 9.8px !important;
-        padding: 10px 4.5px !important;
+        font-size: 10.5px !important;
+        padding: 10px 5.5px !important;
     }
     #desktop-search-container.active {
         width: 100px;
@@ -716,19 +669,18 @@
         padding: 4px !important;
     }
     .hero-showcase {
-        min-height: 360px;
-        align-items: flex-start;
-        background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 48%, rgba(255, 255, 255, 0.08) 100%), url('../img/hero-banner.jpg');
-        background-position: 78% bottom;
+        min-height: 220px;
+        align-items: center;
     }
     .hero-showcase-inner {
-        padding: 28px 20px 40px;
+        padding: 34px 16px;
     }
     .hero-content h1 {
-        font-size: 25px;
+        font-size: 26px;
+        letter-spacing: 0.8px;
     }
-    .hero-content p {
-        font-size: 13.5px;
+    .hero-content h1 .hero-line {
+        white-space: normal;
     }
     .hero-enquiry-wrap {
         margin: 14px auto 22px;
@@ -740,10 +692,19 @@
         padding: 20px;
         gap: 16px;
     }
+    .scale-bar-line {
+        font-size: 16px;
+    }
+    .scale-bar-logo {
+        height: 18px;
+        vertical-align: -2px;
+    }
     .hero-enquiry-btn {
         width: 100%;
         text-align: center;
         box-sizing: border-box;
+        white-space: normal;
+        line-height: 1.35;
     }
     .whatsapp-float {
         right: 16px;
