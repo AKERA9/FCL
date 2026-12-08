@@ -181,7 +181,7 @@ Slider End -->
         <a href="hot.php" class="bento-card bento-sparkshield bento-col-5 bento-row-2">
             <div>
                 <h3 class="bento-title">Registered Design Packaging. </h3>
-                <p class="bento-desc">99.997% Pure Copper with fire protection up to 250&deg;C &amp; registered smart-pull packaging.</p>
+                <p class="bento-desc">99.99% Pure Copper with fire protection up to 250&deg;C &amp; registered smart-pull packaging.</p>
             </div>
             <img src="img/sparkshield-box.png" alt="FCL Sparkshield+ Wire Coil &amp; Box" class="bento-product-img">
             <h4 class="bento-title bento-sparkshield-label">Sparkshield+</h4>

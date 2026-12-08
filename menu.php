@@ -466,19 +466,19 @@
 		<div class="scrolling-bar">
   <div class="scrolling-track">
     <span>ROHS COMPLIANCE</span>
-    <span>99.997% PURE COPPER</span>
+    <span>99.99% PURE COPPER</span>
     <span>REGISTERED DESIGN PACKAGING</span>
     <span>PATENTED TECHNOLOGY</span>
     <span>ROHS COMPLIANCE</span>
-    <span>99.997% PURE COPPER</span>
+    <span>99.99% PURE COPPER</span>
     <span>REGISTERED DESIGN PACKAGING</span>
     <span>PATENTED TECHNOLOGY</span>
     <span>ROHS COMPLIANCE</span>
-    <span>99.997% PURE COPPER</span>
+    <span>99.99% PURE COPPER</span>
     <span>REGISTERED DESIGN PACKAGING</span>
     <span>PATENTED TECHNOLOGY</span>
     <span>ROHS COMPLIANCE</span>
-    <span>99.997% PURE COPPER</span>
+    <span>99.99% PURE COPPER</span>
     <span>REGISTERED DESIGN PACKAGING</span>
     <span>PATENTED TECHNOLOGY</span>
   </div>

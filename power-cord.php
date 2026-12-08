@@ -117,7 +117,7 @@
                             <tr><td>Construction</td><td>Non-Rewirable (Moulded)</td></tr>
                             <tr><td>Pin Material</td><td>Brass</td></tr>
                             <tr><td>Plug Body Material</td><td>PVC (Thermoplastic, Heat Resistant)</td></tr>
-                            <tr><td>Conductor</td><td>99.997% Pure Copper</td></tr>
+                            <tr><td>Conductor</td><td>99.99% Pure Copper</td></tr>
                         </table>
                     </div>
                 </div>
@@ -198,7 +198,7 @@
                             <tr><td>Mating Connector</td><td>IEC C14 Inlet</td></tr>
                             <tr><td>Construction</td><td>Moulded Plug Body</td></tr>
                             <tr><td>Contact Material</td><td>Brass / Copper</td></tr>
-                            <tr><td>Conductor</td><td>99.997% Pure Copper</td></tr>
+                            <tr><td>Conductor</td><td>99.99% Pure Copper</td></tr>
                         </table>
                     </div>
                 </div>
