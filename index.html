@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,33 +13,50 @@
             --header-height-desktop: 155px;
             --header-height-mobile: 100px;
         }
+
         html {
             scroll-behavior: smooth;
         }
+
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding-top: 150px;
             background-color: #f4f4f4;
         }
+
         .site-header {
-            position: fixed; top: 0; left: 0; width: 100%;
-            background-color: #ffffff; z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #ffffff;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
+
         .header-top {
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             padding: 15px 100px;
         }
-        .logo { font-weight: bold; font-size: 24px; letter-spacing: 2px; }
+
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
         .search-container {
             position: relative;
-			flex-grow: 1;
-			margin: 0 18px;
-			display: flex;
-			background-color: #f2f2f2;
-			right: 3px;
+            flex-grow: 1;
+            margin: 0 18px;
+            display: flex;
+            background-color: #f2f2f2;
+            right: 3px;
         }
+
         #search-input {
             flex-grow: 1;
             padding: 11px 15px;
@@ -46,6 +64,7 @@
             background-color: transparent;
             outline: none;
         }
+
         #search-button {
             background: transparent;
             border: none;
@@ -54,12 +73,22 @@
             color: #555;
             font-size: 16px;
         }
+
         #search-results {
-            display: none; position: absolute; top: 110%; left: 0; width: 100%;
-            background-color: white; border: 1px solid #ddd; border-radius: 5px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-height: 300px; overflow-y: auto;
+            display: none;
+            position: absolute;
+            top: 110%;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-height: 300px;
+            overflow-y: auto;
             z-index: 1001;
         }
+
         .suggestion-item {
             display: block;
             padding: 12px 15px;
@@ -68,188 +97,274 @@
             border-bottom: 1px solid #eee;
             cursor: pointer;
         }
+
         .suggestion-item:hover {
             background-color: #f5f5f5;
         }
+
         .suggestion-item:last-child {
             border-bottom: none;
         }
+
         .suggestion-item mark {
             background-color: #ffe082;
             font-weight: bold;
         }
+
         .highlight-scroll {
             transition: background-color 0.3s ease-in-out;
             background-color: #fffde7 !important;
             border-radius: 5px;
         }
-        .header-actions { display: flex; align-items: center; gap: 20px; }
-        .header-actions i { font-size: 14px; cursor: pointer; }
-        .claim-button { background-color: #E31E24;color: #fff;padding: 10px 40px;border:1px solid #e31e24; }
-        .claim-button:hover { background-color: white;color: #e31e24;padding: 10px 40px;border:1px solid #e31e24; }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-actions i {
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .claim-button {
+            background-color: #E31E24;
+            color: #fff;
+            padding: 10px 40px;
+            border: 1px solid #e31e24;
+        }
+
+        .claim-button:hover {
+            background-color: white;
+            color: #e31e24;
+            padding: 10px 40px;
+            border: 1px solid #e31e24;
+        }
+
         .main-nav {
-            display: flex; justify-content: center; align-items: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             padding: 0 30px;
         }
-        .main-nav ul { list-style: none; margin: 0; padding: 0; white-space: nowrap; font-size: .875rem; letter-spacing: 2.1px; line-height: 1.25rem; display: flex ; font-family: sans-serif;}
-        .main-nav ul li { position: relative; }
-        .main-nav ul li > a.nav-link {
-            display: block; padding: 15px 30px; text-decoration: none;
-            color: #333333bf; font-weight: bold; font-size: 14px;
+
+        .main-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            white-space: nowrap;
+            font-size: .875rem;
+            letter-spacing: 2.1px;
+            line-height: 1.25rem;
+            display: flex;
+            font-family: sans-serif;
+        }
+
+        .main-nav ul li {
+            position: relative;
+        }
+
+        .main-nav ul li>a.nav-link {
+            display: block;
+            padding: 15px 30px;
+            text-decoration: none;
+            color: #333333bf;
+            font-weight: bold;
+            font-size: 14px;
             transition: color 0.3s ease;
         }
+
         .main-nav ul li:not(:last-child)::after {
             content: "";
             position: absolute;
             top: 50%;
             right: 0;
             transform: translateY(-50%);
-            height: 16px; 
+            height: 16px;
             width: 1px;
             background-color: #eee;
         }
 
-		.scrolling-bar {
-		  background-color: #e31e24;
-		  padding: 5px 0px 5px 0px;
-		  overflow: hidden;
-		  font-weight:bold;
-		  white-space: nowrap;
-		  text-transform: uppercase;
-		  font-family: Arial, sans-serif;
-		}		
-        .main-nav ul li a.highlight, .main-nav ul li a.sale { color: #e31e24; font-weight: bold; }
-		
-        .main-nav ul li:hover > a.nav-link {
+        .scrolling-bar {
+            background-color: #e31e24;
+            padding: 5px 0px 5px 0px;
+            overflow: hidden;
+            font-weight: bold;
+            white-space: nowrap;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-nav ul li a.highlight,
+        .main-nav ul li a.sale {
+            color: #e31e24;
+            font-weight: bold;
+        }
+
+        .main-nav ul li:hover>a.nav-link {
             color: #E31E24;
         }
-		.mega-menu {
-			display: block;
-			opacity: 0;
-			visibility: hidden;
-			transform: translateY(10px);
-			transition: all 0.3s ease;
-			position: absolute;
-			top: calc(100% - 1px);
-			right: 0;
-			left: auto;
-			width: min-content;
-			background-color: white;
-			padding: 15px 12px;
-			box-sizing: border-box;
-			box-shadow: 0 8px 16px rgba(0,0,0,0.15);
-			z-index: 999;
-			pointer-events: none; /* Prevent accidental hover before animation ends */
-		}
-		.main-nav ul li.has-children:hover .mega-menu {
-			opacity: 1;
-			visibility: visible;
-			transform: translateY(0);
-			pointer-events: auto;
-		}
-		.mega-menu-content {
-			display: block; /* Change from grid to block for simple column*/
-		}
 
-		.mega-menu-column h3 {
-			font-size: 14px;
-			margin-top: 0;
-			text-transform: uppercase;
-			margin-bottom: 10px;
-		}
+        .mega-menu {
+            display: block;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            position: absolute;
+            top: calc(100% - 1px);
+            right: 0;
+            left: auto;
+            width: min-content;
+            background-color: white;
+            padding: 15px 12px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            pointer-events: none;
+            /* Prevent accidental hover before animation ends */
+        }
 
-		.mega-menu-column ul {
-			list-style: none;
-			padding: 0;
-			margin: 0;
-			display: block;
-		}
+        .main-nav ul li.has-children:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
 
-		.mega-menu-column ul li a {
-			border-bottom: none;
-			padding: 8px 0;
-			letter-spacing: normal;
-			font-size: initial;
-			color: #555;
-			text-decoration: none;
-			line-height: 1.5;
-			display: block;
-		}
-		.mega-menu-column ul li a:hover {
-			border-bottom: none;
-			padding: 8px 0;
-			letter-spacing: normal;
-			font-size: initial;
-			color: black;
-			text-decoration: none;
-			line-height: 1.5;
-			display: block;
-		}	
-        .ticker-bar { background-color: #E31E24;color: #fff;text-align: center;font-size: 13px; }
-        
+        .mega-menu-content {
+            display: block;
+            /* Change from grid to block for simple column*/
+        }
+
+        .mega-menu-column h3 {
+            font-size: 14px;
+            margin-top: 0;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .mega-menu-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: block;
+        }
+
+        .mega-menu-column ul li a {
+            border-bottom: none;
+            padding: 8px 0;
+            letter-spacing: normal;
+            font-size: initial;
+            color: #555;
+            text-decoration: none;
+            line-height: 1.5;
+            display: block;
+        }
+
+        .mega-menu-column ul li a:hover {
+            border-bottom: none;
+            padding: 8px 0;
+            letter-spacing: normal;
+            font-size: initial;
+            color: black;
+            text-decoration: none;
+            line-height: 1.5;
+            display: block;
+        }
+
+        .ticker-bar {
+            background-color: #E31E24;
+            color: #fff;
+            text-align: center;
+            font-size: 13px;
+        }
+
         /* Mobile Specific Styles */
-        .main-nav-mobile, .mobile-header, .menu-overlay, .dropdown-toggle, .close-menu-btn, .sub-menu {
+        .main-nav-mobile,
+        .mobile-header,
+        .menu-overlay,
+        .dropdown-toggle,
+        .close-menu-btn,
+        .sub-menu {
             display: none;
         }
-            #mobile-search-container {
-                display:none;
-            }
-			
+
+        #mobile-search-container {
+            display: none;
+        }
+
         /* Media Query for screens up to 1330px and greater than 1000px */
         @media (max-width: 1330px) and (min-width: 1001px) {
             .header-top {
-                padding: 15px 50px; 
+                padding: 15px 50px;
             }
+
             .main-nav {
-                padding: 0 15px; 
+                padding: 0 15px;
             }
-            .main-nav ul li > a.nav-link {
-                font-size: 13.5px; /* Slightly reduced font size*/
-                padding: 15px 20px; 
+
+            .main-nav ul li>a.nav-link {
+                font-size: 13.5px;
+                /* Slightly reduced font size*/
+                padding: 15px 20px;
             }
+
             .claim-button {
-                padding: 10px 30px; 
-                font-size: 13px; 
+                padding: 10px 30px;
+                font-size: 13px;
             }
         }
+
         /* Media Query for screens up to 1200px and greater than 1000px */
         @media (max-width: 1200px) and (min-width: 1001px) {
             .header-top {
-                padding: 15px 30px; 
+                padding: 15px 30px;
             }
+
             .main-nav {
-                padding: 0 10px; 
+                padding: 0 10px;
             }
-            .main-nav ul li > a.nav-link {
-                font-size: 13px; 
-                padding: 15px 18px; 
+
+            .main-nav ul li>a.nav-link {
+                font-size: 13px;
+                padding: 15px 18px;
             }
+
             .claim-button {
-                padding: 10px 25px; 
-                font-size: 12.5px; 
+                padding: 10px 25px;
+                font-size: 12.5px;
             }
         }
+
         /* Media Query for screens up to 1000px and greater than 800px */
         @media (max-width: 1000px) and (min-width: 801px) {
             .header-top {
-                padding: 15px 20px; 
+                padding: 15px 20px;
             }
+
             .main-nav {
-                padding: 0 5px; 
+                padding: 0 5px;
             }
-            .main-nav ul li > a.nav-link {
-                font-size: 12px; 
-                padding: 15px 10px; 
+
+            .main-nav ul li>a.nav-link {
+                font-size: 12px;
+                padding: 15px 10px;
                 letter-spacing: 1.5px;
             }
+
             .header-actions {
                 gap: 10px;
             }
+
             .claim-button {
-                padding: 8px 15px; 
-                font-size: 12px; 
+                padding: 8px 15px;
+                font-size: 12px;
             }
-            .about, .user {
+
+            .about,
+            .user {
                 padding: 8px 12px;
             }
         }
@@ -257,54 +372,86 @@
         /* Media Query for screens up to 800px and greater than 752px */
         @media (max-width: 800px) and (min-width: 753px) {
             .header-top {
-                padding: 15px 10px; 
+                padding: 15px 10px;
             }
+
             .main-nav {
-                padding: 0 0px; 
+                padding: 0 0px;
             }
-            .main-nav ul li > a.nav-link {
-                font-size: 11px; 
-                padding: 15px 8px; 
+
+            .main-nav ul li>a.nav-link {
+                font-size: 11px;
+                padding: 15px 8px;
                 letter-spacing: 1px;
             }
+
             .header-actions {
                 gap: 5px;
             }
+
             .claim-button {
-                padding: 6px 10px; 
-                font-size: 11px; 
+                padding: 6px 10px;
+                font-size: 11px;
             }
-            .about, .user {
+
+            .about,
+            .user {
                 padding: 6px 10px;
             }
+
             .logo img {
-                width: 80px; /* Make logo slightly smaller */
+                width: 80px;
+                /* Make logo slightly smaller */
             }
         }
 
 
         @media (max-width: 752px) {
-            body { padding-top: var(--header-height-mobile); }
-            .header-top, .main-nav { display: none; }
+            body {
+                padding-top: var(--header-height-mobile);
+            }
+
+            .header-top,
+            .main-nav {
+                display: none;
+            }
 
             .mobile-header {
-                display: flex; 
-                justify-content: space-between; 
+                display: flex;
+                justify-content: space-between;
                 align-items: center;
-                padding: 15px; 
+                padding: 15px;
                 height: 60px;
                 position: relative;
                 z-index: 100;
             }
-            .mobile-header .logo { font-size: 20px; } 
-            .mobile-header .left-icons { display: flex; align-items: center; gap: 15px; }
-            .mobile-header .left-icons i { font-size: 24px; }
-            .mobile-header .right-button { display: flex; align-items: center; }
-            .mobile-header .get-app-btn { background-color: #f0f8ff00;
-            color: #fff;
-            padding: 5px 10px;
-            font-weight: bold;
-            border: none; }
+
+            .mobile-header .logo {
+                font-size: 20px;
+            }
+
+            .mobile-header .left-icons {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .mobile-header .left-icons i {
+                font-size: 24px;
+            }
+
+            .mobile-header .right-button {
+                display: flex;
+                align-items: center;
+            }
+
+            .mobile-header .get-app-btn {
+                background-color: #f0f8ff00;
+                color: #fff;
+                padding: 5px 10px;
+                font-weight: bold;
+                border: none;
+            }
 
             #mobile-search-container {
                 position: absolute;
@@ -312,7 +459,7 @@
                 left: 0;
                 width: 100%;
                 background-color: #ffffff;
-                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
                 padding: 0 15px;
                 box-sizing: border-box;
                 display: flex;
@@ -324,7 +471,8 @@
                 transition: max-height 0.4s ease-out, padding 0.4s ease-out;
                 z-index: 90;
             }
-            .scrolling-bar{
+
+            .scrolling-bar {
                 background-color: #e31e24;
                 padding: 3px 0px 3px 0px;
                 overflow: hidden;
@@ -344,7 +492,7 @@
             #mobile-search-input {
                 width: 100%;
                 padding: 8px 10px;
-                border:none;
+                border: none;
                 border-radius: 5px;
                 outline: none;
                 margin-bottom: 5px;
@@ -358,46 +506,121 @@
                 background-color: white;
                 border: 1px solid #ddd;
                 border-radius: 5px;
-                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
                 max-height: 150px;
                 overflow-y: auto;
                 z-index: 1002;
             }
 
             .main-nav-mobile {
-                display: block; position: fixed; top: 0; left: -100%;
-                width: 80%; height: 100%; background: white;
-                overflow-y: auto; transition: left 0.4s ease;
-                padding: 20px; box-sizing: border-box; z-index: 1001;
+                display: block;
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100%;
+                background: white;
+                overflow-y: auto;
+                transition: left 0.4s ease;
+                padding: 20px;
+                box-sizing: border-box;
+                z-index: 1001;
             }
-            .main-nav-mobile.mobile-active { left: 0; }
-            .main-nav-mobile ul { list-style: none; margin: 0; padding: 0; }
-            .main-nav-mobile ul li { border-bottom: 1px solid #eee; }
-            .main-nav-mobile ul li .menu-item-wrapper { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-            .main-nav-mobile ul li a { text-decoration: none; color: #333; display: block; padding: 15px; }
-            .dropdown-toggle { display: block; cursor: pointer; padding: 15px; font-size: 18px; }
-            .sub-menu { display: block; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; list-style: none; padding-left: 20px; background: #f9f9f9; }
-            .sub-menu.open { max-height: 500px; }
-            .sub-menu a { font-size: 14px !important; font-weight: normal !important; }
-            .menu-overlay.active { display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
-            .close-menu-btn { display: block; position: absolute; top: 10px; right: 15px; font-size: 28px; background: none; border: none; }
+
+            .main-nav-mobile.mobile-active {
+                left: 0;
+            }
+
+            .main-nav-mobile ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .main-nav-mobile ul li {
+                border-bottom: 1px solid #eee;
+            }
+
+            .main-nav-mobile ul li .menu-item-wrapper {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+            }
+
+            .main-nav-mobile ul li a {
+                text-decoration: none;
+                color: #333;
+                display: block;
+                padding: 15px;
+            }
+
+            .dropdown-toggle {
+                display: block;
+                cursor: pointer;
+                padding: 15px;
+                font-size: 18px;
+            }
+
+            .sub-menu {
+                display: block;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-out;
+                list-style: none;
+                padding-left: 20px;
+                background: #f9f9f9;
+            }
+
+            .sub-menu.open {
+                max-height: 500px;
+            }
+
+            .sub-menu a {
+                font-size: 14px !important;
+                font-weight: normal !important;
+            }
+
+            .menu-overlay.active {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+            }
+
+            .close-menu-btn {
+                display: block;
+                position: absolute;
+                top: 10px;
+                right: 15px;
+                font-size: 28px;
+                background: none;
+                border: none;
+            }
         }
-        .about, .user{
-            border:1px solid grey;
-            padding:10px 16px;
+
+        .about,
+        .user {
+            border: 1px solid grey;
+            padding: 10px 16px;
         }
     </style>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
     <link rel="stylesheet" href="css/site-updates.css">
     <script src="css/site-updates.js" defer></script>
 </head>
+
 <body>
-    
+
     <div class="menu-overlay" id="menu-overlay"></div>
 
     <header class="site-header">
         <div class="header-top">
-            <div class="logo"><a href="index.html"><img src="img/logo.png" style="width:95px;"/></a></div>
+            <div class="logo"><a href="index.html"><img src="img/logo.png" style="width:95px;" /></a></div>
             <nav class="main-nav" id="desktop-main-nav">
                 <ul>
                     <li><a href="index.html" class="nav-link">HOME</a></li>
@@ -423,7 +646,8 @@
                         <div class="mega-menu">
                             <div class="mega-menu-content">
                                 <div class="mega-menu-column">
-                                    <ul><li><a href="quiz.html">Quiz</a></li>
+                                    <ul>
+                                        <li><a href="quiz.html">Quiz</a></li>
                                         <li><a href="policy.html">Posh Policies</a></li>
                                         <li><a href="#">Compare Wire</a></li>
                                     </ul>
@@ -435,88 +659,92 @@
             </nav>
             <div class="header-actions">
                 <div class="search-container active" id="desktop-search-container">
-                    <input type="text" id="search-input" placeholder="SEARCH WHAT YOU NEED..."/>
+                    <input type="text" id="search-input" placeholder="SEARCH WHAT YOU NEED..." />
                     <div id="search-results"></div>
                 </div>
-                <button type="button" id="desktop-search-toggle" class="header-icon-btn" aria-label="Search" title="Search"><img src="img/search.png" alt="Search"/></button>
-                <a href="partner.html" class="header-icon-btn support-btn" aria-label="Support" title="Support"><img src="img/sup.png" alt="Support"/></a>
+                <button type="button" id="desktop-search-toggle" class="header-icon-btn" aria-label="Search"
+                    title="Search"><img src="img/search.png" alt="Search" /></button>
+                <a href="partner.html" class="header-icon-btn support-btn" aria-label="Support" title="Support"><img
+                        src="img/sup.png" alt="Support" /></a>
             </div>
         </div>
-        
+
         <div class="mobile-header">
             <div class="left-icons">
-                <img src="img/menu.png"  id="hamburger-menu" style="width: 25px;"/>
-                <img src="img/search.png" id="mobile-search-icon" style="width: 23px;"/>
+                <img src="img/menu.png" id="hamburger-menu" style="width: 25px;" />
+                <img src="img/search.png" id="mobile-search-icon" style="width: 23px;" />
             </div>
             <div class="logo"><a href="index.html"><img src="img/logo.png" style="width:135px;"></a></div>
-            <div class="right-button"><button class="get-app-btn claim-button"><img src="img/sup.png" style="width: 30px;"/></div>
+            <div class="right-button"><button class="get-app-btn claim-button"><img src="img/sup.png"
+                        style="width: 30px;" /></div>
         </div>
         <div class="search-container" id="mobile-search-container">
-            <input type="text" id="mobile-search-input" placeholder="SEARCH WHAT YOU NEED..."/>
+            <input type="text" id="mobile-search-input" placeholder="SEARCH WHAT YOU NEED..." />
             <div id="mobile-search-results"></div>
         </div>
-        
+
         <nav class="main-nav-mobile" id="main-nav-menu">
             <button class="close-menu-btn" id="close-btn">&times;</button>
             <ul id="mobile-menu-list">
-                </ul>
+            </ul>
         </nav>
 
         <div class="ticker-bar">
-		<div class="scrolling-bar">
-  <div class="scrolling-track">
-    <span>ROHS COMPLIANT</span>
-    <span>99.99% PURE COPPER</span>
-    <span>REGISTERED DESIGN PACKAGING</span>
-    <span>PATENTED TECHNOLOGY</span>
-    <span>ROHS COMPLIANT</span>
-    <span>99.99% PURE COPPER</span>
-    <span>REGISTERED DESIGN PACKAGING</span>
-    <span>PATENTED TECHNOLOGY</span>
-    <span>ROHS COMPLIANT</span>
-    <span>99.99% PURE COPPER</span>
-    <span>REGISTERED DESIGN PACKAGING</span>
-    <span>PATENTED TECHNOLOGY</span>
-    <span>ROHS COMPLIANT</span>
-    <span>99.99% PURE COPPER</span>
-    <span>REGISTERED DESIGN PACKAGING</span>
-    <span>PATENTED TECHNOLOGY</span>
-  </div>
-</div>
+            <div class="scrolling-bar">
+                <div class="scrolling-track">
+                    <span>ROHS COMPLIANT</span>
+                    <span>99.99% PURE COPPER</span>
+                    <span>REGISTERED DESIGN PACKAGING</span>
+                    <span>PATENTED TECHNOLOGY</span>
+                    <span>ROHS COMPLIANT</span>
+                    <span>99.99% PURE COPPER</span>
+                    <span>REGISTERED DESIGN PACKAGING</span>
+                    <span>PATENTED TECHNOLOGY</span>
+                    <span>ROHS COMPLIANT</span>
+                    <span>99.99% PURE COPPER</span>
+                    <span>REGISTERED DESIGN PACKAGING</span>
+                    <span>PATENTED TECHNOLOGY</span>
+                    <span>ROHS COMPLIANT</span>
+                    <span>99.99% PURE COPPER</span>
+                    <span>REGISTERED DESIGN PACKAGING</span>
+                    <span>PATENTED TECHNOLOGY</span>
+                </div>
+            </div>
 
-<style>
+            <style>
+                .scrolling-track {
+                    display: inline-block;
+                    animation: scroll-left 50s linear infinite;
+                }
 
-.scrolling-track {
-  display: inline-block;
-  animation: scroll-left 50s linear infinite;
-}
+                .scrolling-track span {
+                    display: inline-block;
+                    color: white;
+                    font-size: 12px;
+                    padding: 0 13px;
+                }
 
-.scrolling-track span {
-display: inline-block;
-    color: white;
-    font-size: 12px;
-    padding: 0 13px;
-}
+                @keyframes scroll-left {
+                    0% {
+                        transform: translateX(0%);
+                    }
 
-@keyframes scroll-left {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-</style>
-</div>
+                    100% {
+                        transform: translateX(-50%);
+                    }
+                }
+            </style>
+        </div>
     </header>
 
-    <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" class="whatsapp-float"
+        aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // --- Mobile Menu Functionality ---
             const hamburgerMenu = document.getElementById('hamburger-menu');
             const mainNavMenu = document.getElementById('main-nav-menu');
@@ -527,25 +755,25 @@ display: inline-block;
 
             function openMenu() { mainNavMenu.classList.add('mobile-active'); overlay.classList.add('active'); }
             function closeMenu() { mainNavMenu.classList.remove('mobile-active'); overlay.classList.remove('active'); }
-            
-            if(hamburgerMenu) hamburgerMenu.addEventListener('click', openMenu);
-            if(closeBtn) closeBtn.addEventListener('click', closeMenu);
-            if(overlay) overlay.addEventListener('click', closeMenu);
+
+            if (hamburgerMenu) hamburgerMenu.addEventListener('click', openMenu);
+            if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if (overlay) overlay.addEventListener('click', closeMenu);
 
             // Function to dynamically create mobile menu content from desktop menu
             function createMobileMenuContent() {
                 mobileMenuList.innerHTML = ''; // Clear existing mobile menu
-                
+
                 // Clone all top-level list items from the desktop menu
                 desktopMainNav.querySelectorAll('ul > li').forEach(desktopLi => {
                     const mobileLi = document.createElement('li');
-                    
+
                     // Clone the link directly
                     const desktopLink = desktopLi.querySelector('.nav-link');
                     if (desktopLink) {
                         const menuWrapper = document.createElement('div');
                         menuWrapper.className = 'menu-item-wrapper';
-                        
+
                         const linkClone = desktopLink.cloneNode(true);
                         menuWrapper.appendChild(linkClone);
                         mobileLi.appendChild(menuWrapper);
@@ -606,7 +834,7 @@ display: inline-block;
             const mobileSearchResults = document.getElementById('mobile-search-results');
 
             if (mobileSearchIcon) {
-                mobileSearchIcon.addEventListener('click', function(e) {
+                mobileSearchIcon.addEventListener('click', function (e) {
                     e.stopPropagation(); // Prevent document click from immediately closing it
                     mobileSearchContainer.classList.toggle('active');
                     if (mobileSearchContainer.classList.contains('active')) {
@@ -638,7 +866,7 @@ display: inline-block;
 
             function setupSearch(inputElement, resultsElement) {
                 if (inputElement) {
-                    inputElement.addEventListener('input', function() {
+                    inputElement.addEventListener('input', function () {
                         const query = this.value.trim().toLowerCase();
                         resultsElement.innerHTML = '';
 
@@ -673,7 +901,7 @@ display: inline-block;
                                 if (endSnippet < fullText.length) {
                                     snippet = snippet + '...';
                                 }
-                                
+
                                 const highlightedSnippet = snippet.replace(new RegExp(query, 'gi'), '<mark>$&</mark>');
 
                                 if (!uniqueMatches.has(highlightedSnippet)) {
@@ -682,17 +910,17 @@ display: inline-block;
                                     const suggestionElement = document.createElement('a');
                                     suggestionElement.className = 'suggestion-item';
                                     suggestionElement.innerHTML = highlightedSnippet;
-                                    
-                                    suggestionElement.addEventListener('click', function() {
+
+                                    suggestionElement.addEventListener('click', function () {
                                         scrollToElement(item.element);
                                         resultsElement.style.display = 'none';
                                         inputElement.value = '';
                                     });
-                                    
+
                                     resultsElement.appendChild(suggestionElement);
                                     currentSuggestions++;
                                 }
-                                
+
                                 startIndex = lowerCaseFullText.indexOf(query, startIndex + query.length);
                             }
                         });
@@ -705,7 +933,7 @@ display: inline-block;
                     });
                 }
             }
-            
+
             function scrollToElement(element) {
                 const headerHeight = document.querySelector('.site-header').offsetHeight;
                 const elementPosition = element.getBoundingClientRect().top;
@@ -722,7 +950,7 @@ display: inline-block;
                 }, 2500);
             }
 
-            document.addEventListener('click', function(e) {
+            document.addEventListener('click', function (e) {
                 // Handle clicks outside desktop search
                 const desktopSearchContainer = document.getElementById('desktop-search-container');
                 if (desktopSearchContainer && !e.target.closest('#desktop-search-container')) {
@@ -753,10 +981,10 @@ display: inline-block;
         });
     </script>
 
-<!-- Slider Start -->
+    <!-- Slider Start -->
 
-<main>
-<!----------<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+    <main>
+        <!----------<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
 
     <ol class="carousel-indicators">
 
@@ -809,467 +1037,675 @@ display: inline-block;
 
 </div>
 Slider End -->
-<section class="hero-showcase">
-    <div class="hero-showcase-inner">
-        <div class="hero-content">
-            <h1>
-                <span class="hero-line">Any supplier can quote a lower price.</span>
-                <span class="hero-line">How Many can help you release <span class="hero-capital">capital?</span></span>
-            </h1>
-        </div>
-    </div>
-</section>
-<div class="hero-enquiry-wrap">
-    <a href="scale.html" class="hero-enquiry-card hero-enquiry-link">
-        <p class="scale-bar-line">
-            Explore <img src="img/logofcl.png" alt="FCL" class="scale-bar-logo"> <strong class="scale-bar-word">SCALE<sup class="scale-tm">TM</sup></strong> Framework to know how
-        </p>
-        <span class="hero-enquiry-btn">Click Here</span>
-    </a>
-</div>
-<style>
-    .section-title {
-      font-weight: 700;
-      margin-top: 40px;
-      margin-bottom: 20px;
-    }
-    .blog-img {
-      width: 100%;
-      height: auto;
-      border-radius: 5px;
-    }
-	.blog-img:hover{
-		opacity:0.8;
-	}
-    .blog-title {
-      margin-top: 10px;
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
-
-
-/* ग्रिड का मेन कंटेनर */
-.category-grid-container {
-    padding: 15px;
-    background-color: #ffffff;
-}
-
-/* ग्रिड लेआउट */
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: minmax(200px, auto);
-    gap: 15px;
-}
-/* हर कार्ड की बेसिक स्टाइल */
-.grid-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: 0px;  /* बदला हुआ: 0px */
-    background-size: cover;
-    background-position: center;
-    text-decoration: none;
-    transition: opacity 0.3s ease; /* बदला हुआ: opacity transition */
-}
-
-.grid-card:hover {
-    opacity: 0.8; /* बदला हुआ: hover effect */
-}
-
-/* --- अलग-अलग कार्ड के लिए बैकग्राउंड इमेज --- */
-/* Note: यहाँ अपनी इमेज का URL डालें */
-.card-perfumes { background-image: url('path/to/perfume.jpg'); }
-.card-sneakers { background-image: url('path/to/sneaker.jpg'); }
-.card-caps { background-image: url('path/to/cap.jpg'); }
-.card-watches { background-image: url('path/to/watch.jpg'); }
-.card-handbags { background-image: url('path/to/handbag.jpg'); }
-.card-bottomwear { background-image: url('path/to/pants.jpg'); }
-.card-tees { background-image: url('path/to/tee.jpg'); }
-.card-glasses { background-image: url('path/to/glasses.jpg'); }
-.card-totes { background-image: url('path/to/tote.jpg'); }
-.card-stanleys { background-image: url('path/to/stanley.jpg'); }
-.card-wallets { background-image: url('path/to/wallet.jpg'); }
-
-
-/* --- ग्रिड में कार्ड्स का साइज और पोजीशन --- */
-.card-sneakers {
-    grid-column: span 2;
-    grid-row: span 2;
-}
-.card-bottomwear, .card-stanleys {
-    grid-row: span 2;
-}
-
-
-/* --- Responsive Design --- */
-
-/* Tablet के लिए */
-@media (max-width: 900px) {
-    .category-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .card-sneakers {
-        grid-column: span 2;
-        grid-row: span 2;
-    }
-}
-
-/* Mobile के लिए (600px पर अपने आप एडजस्ट होगा) */
-@media (max-width: 600px) {
-    .category-grid {
-        grid-template-columns: 1fr; /* 1 कॉलम का ग्रिड */
-        grid-auto-rows: minmax(250px, auto);
-    }
-    /* मोबाइल पर सभी कार्ड बराबर साइज के होंगे */
-    .card-sneakers, .card-bottomwear, .card-stanleys {
-        grid-column: auto;
-        grid-row: auto;
-    }
-}
-  </style>
-
-<section class="fcl-bento-section">
-    <div class="fcl-bento-grid">
-        <!-- Box 1: Sparkshield+ (Tall Left Feature Box) -->
-        <a href="hot.html" class="bento-card bento-sparkshield bento-col-5 bento-row-2">
-            <div>
-                <h3 class="bento-title">Registered Design Packaging.</h3>
-                <p class="bento-desc">99.99% Pure Copper with fire protection up to 250&deg;C &amp; registered smart-pull packaging.</p>
+        <section class="hero-showcase">
+            <div class="hero-showcase-inner">
+                <div class="hero-content">
+                    <h1>
+                        <span class="hero-line">Any supplier can quote a lower price.</span>
+                        <span class="hero-line">How Many can help you release <span
+                                class="hero-capital">capital?</span></span>
+                    </h1>
+                </div>
             </div>
-            <img src="img/sparkshield-box.png" alt="FCL Sparkshield+ Wire Coil &amp; Box" class="bento-product-img">
-            <h4 class="bento-title bento-sparkshield-label">Sparkshield+</h4>
-        </a>
+        </section>
+        <div class="hero-enquiry-wrap">
+            <a href="scale.html" class="hero-enquiry-card hero-enquiry-link">
+                <p class="scale-bar-line">
+                    Explore <img src="img/logofcl.png" alt="FCL" class="scale-bar-logo"> <strong
+                        class="scale-bar-word">SCALE<sup class="scale-tm">TM</sup></strong> Framework to know how
+                </p>
+                <span class="hero-enquiry-btn">Click Here</span>
+            </a>
+        </div>
+        <style>
+            .section-title {
+                font-weight: 700;
+                margin-top: 40px;
+                margin-bottom: 20px;
+            }
 
-        <!-- Box 2: 40 Years (Top Right Full Image Box) -->
-        <a href="about.html" class="bento-card bento-years bento-col-7">
-            <img src="img/40-years-excellence.png" alt="40+ Years of Manufacturing Excellence" class="bento-years-full-img">
-        </a>
+            .blog-img {
+                width: 100%;
+                height: auto;
+                border-radius: 5px;
+            }
 
-        <!-- Box 3: Plant (Bottom Right Wide Box) -->
-        <a href="about.html" class="bento-card bento-plant bento-col-7">
-            <div class="bento-plant-content">
-                <h3 class="bento-title">Manufacturing Plant</h3>
-                <p class="bento-desc">State-of-the-art wire drawing, annealing, and strict quality testing facilities in India.</p>
+            .blog-img:hover {
+                opacity: 0.8;
+            }
+
+            .blog-title {
+                margin-top: 10px;
+                font-size: 1.1rem;
+                font-weight: 500;
+            }
+
+
+            /* ग्रिड का मेन कंटेनर */
+            .category-grid-container {
+                padding: 15px;
+                background-color: #ffffff;
+            }
+
+            /* ग्रिड लेआउट */
+            .category-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                grid-auto-rows: minmax(200px, auto);
+                gap: 15px;
+            }
+
+            /* हर कार्ड की बेसिक स्टाइल */
+            .grid-card {
+                position: relative;
+                overflow: hidden;
+                border-radius: 0px;
+                /* बदला हुआ: 0px */
+                background-size: cover;
+                background-position: center;
+                text-decoration: none;
+                transition: opacity 0.3s ease;
+                /* बदला हुआ: opacity transition */
+            }
+
+            .grid-card:hover {
+                opacity: 0.8;
+                /* बदला हुआ: hover effect */
+            }
+
+            /* --- अलग-अलग कार्ड के लिए बैकग्राउंड इमेज --- */
+            /* Note: यहाँ अपनी इमेज का URL डालें */
+            .card-perfumes {
+                background-image: url('path/to/perfume.jpg');
+            }
+
+            .card-sneakers {
+                background-image: url('path/to/sneaker.jpg');
+            }
+
+            .card-caps {
+                background-image: url('path/to/cap.jpg');
+            }
+
+            .card-watches {
+                background-image: url('path/to/watch.jpg');
+            }
+
+            .card-handbags {
+                background-image: url('path/to/handbag.jpg');
+            }
+
+            .card-bottomwear {
+                background-image: url('path/to/pants.jpg');
+            }
+
+            .card-tees {
+                background-image: url('path/to/tee.jpg');
+            }
+
+            .card-glasses {
+                background-image: url('path/to/glasses.jpg');
+            }
+
+            .card-totes {
+                background-image: url('path/to/tote.jpg');
+            }
+
+            .card-stanleys {
+                background-image: url('path/to/stanley.jpg');
+            }
+
+            .card-wallets {
+                background-image: url('path/to/wallet.jpg');
+            }
+
+
+            /* --- ग्रिड में कार्ड्स का साइज और पोजीशन --- */
+            .card-sneakers {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            .card-bottomwear,
+            .card-stanleys {
+                grid-row: span 2;
+            }
+
+
+            /* --- Responsive Design --- */
+
+            /* Tablet के लिए */
+            @media (max-width: 900px) {
+                .category-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .card-sneakers {
+                    grid-column: span 2;
+                    grid-row: span 2;
+                }
+            }
+
+            /* Mobile के लिए (600px पर अपने आप एडजस्ट होगा) */
+            @media (max-width: 600px) {
+                .category-grid {
+                    grid-template-columns: 1fr;
+                    /* 1 कॉलम का ग्रिड */
+                    grid-auto-rows: minmax(250px, auto);
+                }
+
+                /* मोबाइल पर सभी कार्ड बराबर साइज के होंगे */
+                .card-sneakers,
+                .card-bottomwear,
+                .card-stanleys {
+                    grid-column: auto;
+                    grid-row: auto;
+                }
+            }
+        </style>
+
+        <style>
+            .fcl-bento-section{padding:34px 0 12px;background:#f4f4f4}
+            .fcl-bento-grid{width:min(1260px,92%);margin:0 auto;display:grid;grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr);grid-template-rows:clamp(240px,20vw,300px) clamp(240px,20vw,300px);gap:22px;align-items:stretch}
+            .bento-years,.bento-plant-pair{height:100%;min-height:0;align-self:stretch}
+            .bento-years-full-img,.bento-plant-image{height:100%;width:100%;object-fit:cover}
+            .bento-plant-pair>a{display:block;min-width:0;min-height:0;overflow:hidden;border-radius:16px}
+            .bento-card{position:relative;display:block;overflow:hidden;border-radius:16px;background:#fff;text-decoration:none;min-width:0;min-height:0}
+            .bento-sparkshield{grid-column:1;grid-row:1 / span 2;background:#f0f1ef;display:flex;flex-direction:column;justify-content:space-between;padding:30px}
+            .bento-title{color:#111;font-size:clamp(22px,2.2vw,34px);line-height:1.12;margin:0;font-weight:800}
+            .bento-desc{color:#333;font-size:15px;line-height:1.5;margin:10px 0 0;max-width:420px}
+            .bento-product-img{width:100%;height:65%;object-fit:contain;min-height:0}
+            .bento-sparkshield-label{align-self:flex-end;margin-top:8px}
+            .bento-years{grid-column:2;grid-row:1;background:#073d5d}
+            .bento-years-full-img{display:block;width:100%;height:100%;object-fit:cover}
+            .bento-plant-pair{grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:22px;min-width:0;min-height:0}
+            .bento-plant-image{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;border-radius:16px;background:#e9ecef}
+            #fcl-global-map{width:100%;clear:both}
+            @media(max-width:700px){.fcl-bento-section{padding:22px 0 8px}.fcl-bento-grid{width:92%;grid-template-columns:1fr 1fr;grid-template-rows:220px 180px;gap:12px}.bento-years,.bento-plant-pair{height:100%}.bento-sparkshield{grid-column:1;grid-row:1 / span 2;padding:16px}.bento-years{grid-column:2;grid-row:1}.bento-plant-pair{grid-column:2;grid-row:2;gap:12px}.bento-title{font-size:19px}.bento-desc{font-size:12px}.bento-product-img{height:55%}}
+            @media(max-width:480px){.fcl-bento-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px}.bento-sparkshield{padding:12px}.bento-title{font-size:16px}.bento-desc{font-size:11px;margin-top:6px}.bento-plant-pair{gap:8px}.bento-card,.bento-plant-image{border-radius:10px}}
+        </style>
+
+        <section class="fcl-bento-section">
+            <div class="fcl-bento-grid">
+                <a href="hot.html" class="bento-card bento-sparkshield">
+                    <div>
+                        <h3 class="bento-title">Registered Design Packaging.</h3>
+                        <p class="bento-desc">99.99% Pure Copper with fire protection up to 250&deg;C &amp; registered smart-pull packaging.</p>
+                    </div>
+                    <img src="img/sparkshield-box.png" alt="FCL Sparkshield+ Wire Coil &amp; Box" class="bento-product-img">
+                    <h4 class="bento-title bento-sparkshield-label">Sparkshield+</h4>
+                </a>
+                <a href="about.html" class="bento-card bento-years">
+                    <img src="img/40.png" alt="40+ Years of Manufacturing Excellence" class="bento-years-full-img">
+                </a>
+                <div class="bento-plant-pair" aria-label="Manufacturing plant images">
+                    <a href="about.html"><img src="img/plant.png" alt="Manufacturing plant" class="bento-plant-image"></a>
+                    <a href="about.html"><img src="img/9+.png" alt="Manufacturing plant" class="bento-plant-image"></a>
+                </div>
             </div>
-        </a>
-    </div>
-</section>
+        </section>
 
-<section class="brand-section">
-    <p class="pre-heading">THEY LOVE US</p>
-    <h2 class="main-heading">Trusted by the Brands you trust</h2>
-    <p class="sub-heading">FCL Wire & Cable –<span style="font-weight:bold;"> Asia’s #1 Trusted Name in High-Performance Wiring,</span> delivering premium connectivity at the most reliable prices.</p>
-    
-    <div class="logo-scroller">
-        <div class="logo-scroller__inner">
-            <img src="img/brands/polycab.png" alt="Polycab">
-            <img src="img/brands/bajaj.png" alt="Bajaj Electricals">
-            <img src="img/brands/crompton.png" alt="Crompton">
-            <img src="img/brands/goldmedal.png" alt="Goldmedal">
-            <img src="img/brands/rrkabel.png" alt="RR Kabel">
-            <img src="img/brands/orient.png" alt="Orient Electric">
-            <img src="img/brands/fybros.png" alt="Fybros">
-            <img src="img/brands/girish.png" alt="Girish">
-            <img src="img/brands/usha.png" alt="Usha">
-            <img src="img/brands/cs-electric.png" alt="C&amp;S Electric">
-            <img src="img/brands/pritam.png" alt="Pritam">
-            <img src="img/brands/havells.png" alt="Havells">
-            <img src="img/brands/anchor.png" alt="Anchor by Panasonic">
-            <img src="img/brands/maru.png" alt="Maru">
-            <img src="img/brands/siemens.png" alt="Siemens">
-
-            <img src="img/brands/polycab.png" alt="Polycab">
-            <img src="img/brands/bajaj.png" alt="Bajaj Electricals">
-            <img src="img/brands/crompton.png" alt="Crompton">
-            <img src="img/brands/goldmedal.png" alt="Goldmedal">
-            <img src="img/brands/rrkabel.png" alt="RR Kabel">
-            <img src="img/brands/orient.png" alt="Orient Electric">
-            <img src="img/brands/fybros.png" alt="Fybros">
-            <img src="img/brands/girish.png" alt="Girish">
-            <img src="img/brands/usha.png" alt="Usha">
-            <img src="img/brands/cs-electric.png" alt="C&amp;S Electric">
-            <img src="img/brands/pritam.png" alt="Pritam">
-            <img src="img/brands/havells.png" alt="Havells">
-            <img src="img/brands/anchor.png" alt="Anchor by Panasonic">
-            <img src="img/brands/maru.png" alt="Maru">
-            <img src="img/brands/siemens.png" alt="Siemens">
-        </div>
-    </div>
-</section>
-
-<section class="experience-section">
-    <h2 class="section-title">EXPERIENCE WIRE CIRCLE</h2>
-    <p class="section-subtitle">Visit Faridabad, Haryana, India</p>
-
-    <div class="cards-grid">
-        
-        <div class="location-card">
-            <img src="img/1st.png" alt="Delhi Store">
-        </div>
-
-        <div class="location-card">
-            <img src="img/2nd.png" alt="Hyderabad Store">
-        </div>
-
-        <div class="location-card">
-             <img src="img/3rd.png" alt="Mumbai Store">
-        </div>
-
-    </div>
-</section>
-<style>
-/* Section Container */
-.brand-section {
-    padding: 60px 0;
-	background: #f4f4f4;
-    text-align: center;
-    overflow-x: hidden; /* यह सुनिश्चित करता है कि कुछ भी साइड से बाहर न निकले */
+        <section id="fcl-global-map">
+            <style>
+#fcl-global-map{--red:#ed1c24;--gold:#d6a62e;--map:#9db6c8;--ink:#171717;--muted:#68737b;--line:#e7eaed}
+#fcl-global-map, #fcl-global-map *{box-sizing:border-box}#fcl-global-map{margin:24px auto 40px;background:#f5f6f7;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+#fcl-global-map .wrap{max-width:1560px;margin:18px auto;padding:0 12px}#fcl-global-map .panel{background:#fff;border:0;border-radius:0;overflow:hidden;box-shadow:none}
+#fcl-global-map .top{text-align:center;padding:27px 24px 8px}.eyebrow{font-size:12px;letter-spacing:3px;font-weight:700;color:var(--red);text-transform:uppercase}
+#fcl-global-map h1{font-size:clamp(30px,4vw,47px);line-height:1.05;margin:10px 0 8px;font-weight:800;letter-spacing:-1.3px}#fcl-global-map h1 span{color:var(--red)}
+#fcl-global-map .sub{margin:0;color:#59636b;font-size:16px;line-height:1.5}#fcl-global-map .rule{width:70px;height:4px;background:var(--red);border-radius:5px;margin:17px auto 0}
+#fcl-global-map .map-area{
+    padding:30px 0 0;
+    position:relative;
+    display:block;
+    width:100%;
+    overflow:visible;
 }
-
-.brand-section .pre-heading {
-    font-size: 16px;
-    color: #555;
-    letter-spacing: 2px;
-    font-weight: 500;
+#fcl-global-map #fcl-map{
+    width:100%;
+    height:auto;
+    display:block;
+    max-height:none;
+    overflow:visible;
+    transform:none;
+    margin:0;
 }
+#fcl-global-map .country{fill:var(--map);stroke:#fff;stroke-width:.75;stroke-linejoin:round;cursor:pointer;transition:fill .16s ease}#fcl-global-map .country:hover,#fcl-global-map .country:focus{fill:#e85a60;outline:none;stroke:#fff;stroke-width:1.4}#fcl-global-map .country.india,#fcl-global-map .country.india:hover,#fcl-global-map .country.india:focus{fill:var(--red)!important}#fcl-global-map .country.export-target,#fcl-global-map .country.export-target:hover,#fcl-global-map .country.export-target:focus{fill:var(--gold)!important}#fcl-global-map .country.selected:not(.india):not(.export-target){fill:#e85a60}
 
-.brand-section .main-heading {
-    font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
-    font-weight: 400;
-    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-    color: #1a1a1a;
-    margin: 4px 0 14px 0;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    line-height: 1.15;
-    padding: 0 16px;
-}
+#fcl-global-map .map-error{display:none;text-align:center;padding:50px 15px;color:#9c3030}
 
-.brand-section .sub-heading {
-    font-size: 16px;
-    color: #666;
-    max-width: 600px;
-    margin: 0 auto 50px auto;
-    line-height: 1.6;
-    padding: 0 20px;
-}
-
-/* Logo Scroller Styling */
-.logo-scroller {
-    width: 100%;
-    overflow: hidden;
-    /* किनारों पर fade-out इफ़ेक्ट के लिए */
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-}
-
-.logo-scroller__inner {
-    display: flex;
-    flex-wrap: nowrap;
-    width: max-content; /* सभी लोगो को एक लाइन में रखने के लिए जरूरी */
-    
-    /* Animation */
-    animation: scroll 30s linear infinite;
-}
-
-/* माउस ले जाने पर एनीमेशन को रोकने के लिए (Optional) */
-.logo-scroller:hover .logo-scroller__inner {
-    animation-play-state: paused;
-}
-
-/* Logos */
-.logo-scroller img {
-    height: 35px; /* लोगो की ऊंचाई एडजस्ट करें */
-    width: auto;
-    margin: 0 40px; /* लोगो के बीच की दूरी */
-    filter: grayscale(100%); /* लोगो को ब्लैक एंड व्हाइट बनाने के लिए */
-    opacity: 0.7;
-}
-
-/* Keyframes for the scrolling animation */
-@keyframes scroll {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        /* यह इसे पहली इमेज के डुप्लीकेट सेट की शुरुआत में ले जाता है */
-        transform: translateX(-50%);
-    }
-}
-
-
-
-/* पूरे सेक्शन का कंटेनर */
-.experience-section {
-    background-color: #121212; /* डार्क बैकग्राउंड कलर */
-    padding: 80px 20px; /* ऊपर-नीचे और दाएं-बाएं स्पेस */
-    text-align: center;
-    font-family: 'Roboto', sans-serif; /* डिफ़ॉल्ट फॉन्ट */
-}
-
-/* मुख्य टाइटल */
-.experience-section .section-title {
-    font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
-    color: #FFFFFF;
-    font-size: 2rem; /* फॉन्ट का साइज */
-    letter-spacing: 3px; /* अक्षरों के बीच की जगह */
-    text-transform: uppercase; /* सारे अक्षर बड़े */
-    margin-bottom: 10px;
-}
-
-/* सब-टाइटल */
-.experience-section .section-subtitle {
-    color: #a0a0a0; /* हल्का ग्रे कलर */
-    font-size: 1rem;
-    margin-bottom: 50px; /* नीचे की तरफ स्पेस */
-}
-
-/* कार्ड्स का ग्रिड */
-.cards-grid {
-    display: flex;
-    justify-content: center;
-    gap: 30px; /* कार्ड्स के बीच में गैप */
-    flex-wrap: wrap; /* यह सुनिश्चित करता है कि छोटी स्क्रीन पर कार्ड्स एक के नीचे एक आ जाएं */
-}
-
-/* हर एक कार्ड की स्टाइलिंग */
-.location-card {
-    max-width: 360px; /* कार्ड की अधिकतम चौड़ाई */
-    width: 100%;
-    overflow: hidden; /* ज़ूम इफ़ेक्ट के लिए */
-}
-
-
-/* कार्ड के अंदर की इमेज */
-.location-card img {
-    width: 100%;
-    height: auto;
-    display: block; /* इमेज के नीचे का एक्स्ट्रा स्पेस हटाने के लिए */
-}
-
+#fcl-global-map .tooltip{display:none;position:fixed;z-index:20;pointer-events:none;background:#171717;color:#fff;padding:7px 10px;border-radius:6px;font-size:12px;box-shadow:0 4px 14px #0003}
+@media(max-width:700px){#fcl-global-map .wrap{margin:12px auto;padding:0 9px}#fcl-global-map .top{padding:22px 15px 8px}#fcl-global-map .map-area{padding:0 3px}#fcl-global-map #fcl-map{min-height:220px}}
 </style>
+            <div class="wrap"><main class="panel">
+<header class="top"><h1>A Global Presence </h1><p class="sub">Delivering Quality Wire &amp; Cable Solutions Across the World</p><div class="rule"></div></header>
+<section class="map-area" aria-label="Interactive world map"><svg id="fcl-map" viewBox="0 0 1100 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive world map with FCL export destinations"></svg><div class="map-error" id="fcl-mapError">The world map could not load. Please check your internet connection and refresh.</div></section>
+</main></div><div class="tooltip" id="fcl-tooltip"></div>
 
-<br>
-<div class="image-container">
-  <img src="img/yatinsir.png" alt="Yattin Sir" class="responsive-img" style="width: 80%;display: block;margin: auto;">
-</div>
-<br>
-<!-- Include Font Awesome CDN in your <head> -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+        </section>
+        <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+        <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+        <script>
+(async()=>{
+ const svg=d3.select('#fcl-map'),tip=document.getElementById('fcl-tooltip'),W=1100,H=480;
+ const showTip=(ev,label)=>{tip.textContent=label;tip.style.display='block';moveTip(ev)};
+ const moveTip=ev=>{tip.style.left=(ev.clientX+12)+'px';tip.style.top=(ev.clientY+12)+'px'};
+ const hideTip=()=>{tip.style.display='none'};
+ const projection=d3.geoNaturalEarth1(),geoPath=d3.geoPath(projection),g=svg.append('g');
+ const targetCountries={
+  '050':{name:'Bangladesh',coords:[90.35,23.7]},
+  '144':{name:'Sri Lanka',coords:[80.7,7.9]},
+  '784':{name:'United Arab Emirates (Dubai)',coords:[55.27,25.2]},
+  '729':{name:'Sudan',coords:[30.2,15.5]},
+  '288':{name:'Ghana',coords:[-1.02,7.95]},
+  '566':{name:'Nigeria',coords:[8.67,9.08]},
+  '524':{name:'Nepal',coords:[84.12,28.4]},
+  '682':{name:'Saudi Arabia',coords:[45,24]},
+  '414':{name:'Kuwait',coords:[47.98,29.3]},
+  '512':{name:'Oman',coords:[57.5,21.5]}
+ };
+ const specialNames={'356':'India',...Object.fromEntries(Object.entries(targetCountries).map(([id,v])=>[id,v.name]))};
+ const indiaOrigin=[78.9,22.5];
+ try{
+  const res=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');if(!res.ok)throw Error('Map data unavailable');
+  const world=await res.json(),features=topojson.feature(world,world.objects.countries).features;
+  let names=new Map();
+  try{const nr=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.tsv');if(nr.ok)d3.tsvParse(await nr.text()).forEach(x=>names.set(String(x.id).padStart(3,'0'),x.name));}catch(e){}
+  projection.fitWidth(W,{type:'FeatureCollection',features});
+  projection.translate([W/2,H/2]);
+  const idOf=d=>String(d.id).padStart(3,'0');
+  const nameOf=d=>specialNames[idOf(d)]||names.get(idOf(d))||('Country '+d.id);
+  const paths=g.append('g').selectAll('path').data(features).join('path').attr('class',d=>'country'+(idOf(d)==='356'?' india':(targetCountries[idOf(d)]?' export-target':''))).attr('d',geoPath).attr('tabindex',0).attr('aria-label',nameOf)
+   .on('mouseenter',(ev,d)=>showTip(ev,nameOf(d)))
+   .on('mousemove',(ev)=>moveTip(ev))
+   .on('mouseleave',hideTip)
+   .on('click',(ev,d)=>selectCountry(d))
+   .on('keydown',(ev,d)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selectCountry(d)}});
+  function selectCountry(d){paths.classed('selected',x=>x===d);document.getElementById('fcl-countryName').textContent='Country Selected';document.getElementById('fcl-countryDetails').textContent='Selection highlighted on the interactive map.';}
 
-<section class="why-section">
-  <h3>WHY</h3>
-  <h2><img src="img/logofcl.png" style="width:100px;position: relative;top: -2px;"/> WIRE & CABLE</h2>
+  // Country flags only: no country-name labels. Each flag is a clickable control.
+  const flagData=[
+   {id:'356',coords:[78.9,22.5],code:'in'},
+   {id:'050',coords:[90.35,23.7],code:'bd'},
+   {id:'144',coords:[80.7,7.9],code:'lk'},
+   {id:'784',coords:[55.27,25.2],code:'ae'},
+   {id:'729',coords:[30.2,15.5],code:'sd'},
+   {id:'288',coords:[-1.02,7.95],code:'gh'},
+   {id:'566',coords:[8.67,9.08],code:'ng'},
+   {id:'524',coords:[84.12,28.4],code:'np'},
+   {id:'682',coords:[45,24],code:'sa'},
+   {id:'414',coords:[47.98,29.3],code:'kw'},
+   {id:'512',coords:[57.5,21.5],code:'om'}
+  ];
+  const flagLayer=svg.append('g').attr('class','flag-layer');
+  const flagPositions=[];
+  flagData.forEach(item=>{
+    const pt=projection(item.coords),feature=features.find(f=>idOf(f)===item.id);
+    if(!pt||!feature)return;
+    const r=7.2;
+    const clipId='flag-clip-'+item.id;
+    const defs=svg.select('defs').empty()?svg.append('defs'):svg.select('defs');
+    defs.append('clipPath').attr('id',clipId).append('circle').attr('cx',r).attr('cy',r).attr('r',r);
+    const badge=flagLayer.append('g').attr('class','flag-badge')
+      .attr('transform',`translate(${pt[0]-r},${pt[1]-r})`)
+      .attr('role','button').attr('tabindex',0)
+      .attr('aria-label',targetCountries[item.id]?.name||'India')
+      .style('cursor','pointer')
+      .on('mouseenter',ev=>showTip(ev,targetCountries[item.id]?.name||'India'))
+      .on('mousemove',moveTip)
+      .on('mouseleave',hideTip)
+      .on('click',ev=>{ev.stopPropagation();selectCountry(feature);})
+      .on('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selectCountry(feature);}});
+    badge.append('circle').attr('cx',r).attr('cy',r).attr('r',r+.22)
+      .attr('fill','#fff').attr('stroke','#d7dde1').attr('stroke-width',.18);
+    badge.append('image').attr('href',`https://flagcdn.com/w40/${item.code}.png`)
+      .attr('x',0).attr('y',0).attr('width',r*2).attr('height',r*2)
+      .attr('preserveAspectRatio','xMidYMid slice').attr('clip-path',`url(#${clipId})`);
+    badge.append('circle').attr('cx',r).attr('cy',r).attr('r',r)
+      .attr('fill','none').attr('stroke','#fff').attr('stroke-width',.12);
+    flagPositions.push({node:badge.node(),x:pt[0],y:pt[1],r});
+  });
+  // Fixed, centered map: no drag, no zoom, and no shifting on interaction.
+  svg.on('.zoom',null).style('cursor','default');
+ }catch(err){document.getElementById('fcl-mapError').style.display='block';console.error(err)}
+})();
+</script>
 
-  <div class="why-container">
-    <div class="why-item">
-      <div class="icon"><i class="fas fa-certificate"></i></div>
-      <p> Engineered for Generations
-Built with advanced insulation & pure copper—designed to last across generations.
-</p>
-      <a href="#">LEARN MORE</a>
-    </div>
-    <div class="why-item">
-      <div class="icon"><i class="fas fa-tags"></i></div>
-      <p>More Profits for Retailers
-Smartlypacked,exclusive bundles to boost shopkeepers margins.
-</p>
-      <a href="#">LEARN MORE</a>
-    </div>
-    <div class="why-item">
-      <div class="icon"><i class="fas fa-globe"></i></div>
-      <p>Certified Safety through Patented technology,Zero Compromise on safety.
-</p>
-      <a href="#">LEARN MORE</a>
-    </div>
-    <div class="why-item">
-      <div class="icon"><i class="fas fa-shipping-fast"></i></div>
-      <p>Pan-India Fast Delivery
-Ready inventory + priority shipping = No delay in your supply chain</p>
-      <a href="#">LEARN MORE</a>
-    </div>
-  </div>
-</section>
+        <section class="brand-section">
+            <p class="pre-heading">THEY LOVE US</p>
+            <h2 class="main-heading">Trusted by the Brands you trust</h2>
+            <p class="sub-heading">FCL Wire & Cable –<span style="font-weight:bold;"> Asia’s #1 Trusted Name in
+                    High-Performance Wiring,</span> delivering premium connectivity at the most reliable prices.</p>
 
-<style>
-.why-section {
-  text-align: center;
-  padding: 40px 20px;
-  background: #f9f9f9;
-}
+            <div class="logo-scroller">
+                <div class="logo-scroller__inner">
+                    <img src="img/brands/polycab.png" alt="Polycab">
+                    <img src="img/brands/bajaj.png" alt="Bajaj Electricals">
+                    <img src="img/brands/crompton.png" alt="Crompton">
+                    <img src="img/brands/goldmedal.png" alt="Goldmedal">
+                    <img src="img/brands/rrkabel.png" alt="RR Kabel">
+                    <img src="img/brands/orient.png" alt="Orient Electric">
+                    <img src="img/brands/fybros.png" alt="Fybros">
+                    <img src="img/brands/girish.png" alt="Girish">
+                    <img src="img/brands/usha.png" alt="Usha">
+                    <img src="img/brands/cs-electric.png" alt="C&amp;S Electric">
+                    <img src="img/brands/pritam.png" alt="Pritam">
+                    <img src="img/brands/havells.png" alt="Havells">
+                    <img src="img/brands/anchor.png" alt="Anchor by Panasonic">
+                    <img src="img/brands/maru.png" alt="Maru">
+                    <img src="img/brands/siemens.png" alt="Siemens">
 
-.why-section h3 {
-  font-weight: normal;
-  color: #555;
-  margin-bottom: 10px;
-}
+                    <img src="img/brands/polycab.png" alt="Polycab">
+                    <img src="img/brands/bajaj.png" alt="Bajaj Electricals">
+                    <img src="img/brands/crompton.png" alt="Crompton">
+                    <img src="img/brands/goldmedal.png" alt="Goldmedal">
+                    <img src="img/brands/rrkabel.png" alt="RR Kabel">
+                    <img src="img/brands/orient.png" alt="Orient Electric">
+                    <img src="img/brands/fybros.png" alt="Fybros">
+                    <img src="img/brands/girish.png" alt="Girish">
+                    <img src="img/brands/usha.png" alt="Usha">
+                    <img src="img/brands/cs-electric.png" alt="C&amp;S Electric">
+                    <img src="img/brands/pritam.png" alt="Pritam">
+                    <img src="img/brands/havells.png" alt="Havells">
+                    <img src="img/brands/anchor.png" alt="Anchor by Panasonic">
+                    <img src="img/brands/maru.png" alt="Maru">
+                    <img src="img/brands/siemens.png" alt="Siemens">
+                </div>
+            </div>
+        </section>
 
-.why-section h2 {
-	color: #e6bb14;
-    font-weight: bold;
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-}
+        <section class="experience-section">
+            <h2 class="section-title">EXPERIENCE WIRE CIRCLE</h2>
+            <p class="section-subtitle">Visit Faridabad, Haryana, India</p>
 
-.why-container {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-}
+            <div class="cards-grid">
+
+                <div class="location-card">
+                    <img src="img/1st.png" alt="Delhi Store">
+                </div>
+
+                <div class="location-card">
+                    <img src="img/2nd.png" alt="Hyderabad Store">
+                </div>
+
+                <div class="location-card">
+                    <img src="img/3rd.png" alt="Mumbai Store">
+                </div>
+
+            </div>
+        </section>
+        <style>
+            /* Section Container */
+            .brand-section {
+                padding: 60px 0;
+                background: #f4f4f4;
+                text-align: center;
+                overflow-x: hidden;
+                /* यह सुनिश्चित करता है कि कुछ भी साइड से बाहर न निकले */
+            }
+
+            .brand-section .pre-heading {
+                font-size: 16px;
+                color: #555;
+                letter-spacing: 2px;
+                font-weight: 500;
+            }
+
+            .brand-section .main-heading {
+                font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+                font-weight: 400;
+                font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+                color: #1a1a1a;
+                margin: 4px 0 14px 0;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                line-height: 1.15;
+                padding: 0 16px;
+            }
+
+            .brand-section .sub-heading {
+                font-size: 16px;
+                color: #666;
+                max-width: 600px;
+                margin: 0 auto 50px auto;
+                line-height: 1.6;
+                padding: 0 20px;
+            }
+
+            /* Logo Scroller Styling */
+            .logo-scroller {
+                width: 100%;
+                overflow: hidden;
+                /* किनारों पर fade-out इफ़ेक्ट के लिए */
+                mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+                -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            }
+
+            .logo-scroller__inner {
+                display: flex;
+                flex-wrap: nowrap;
+                width: max-content;
+                /* सभी लोगो को एक लाइन में रखने के लिए जरूरी */
+
+                /* Animation */
+                animation: scroll 30s linear infinite;
+            }
+
+            /* माउस ले जाने पर एनीमेशन को रोकने के लिए (Optional) */
+            .logo-scroller:hover .logo-scroller__inner {
+                animation-play-state: paused;
+            }
+
+            /* Logos */
+            .logo-scroller img {
+                height: 35px;
+                /* लोगो की ऊंचाई एडजस्ट करें */
+                width: auto;
+                margin: 0 40px;
+                /* लोगो के बीच की दूरी */
+                filter: grayscale(100%);
+                /* लोगो को ब्लैक एंड व्हाइट बनाने के लिए */
+                opacity: 0.7;
+            }
+
+            /* Keyframes for the scrolling animation */
+            @keyframes scroll {
+                from {
+                    transform: translateX(0);
+                }
+
+                to {
+                    /* यह इसे पहली इमेज के डुप्लीकेट सेट की शुरुआत में ले जाता है */
+                    transform: translateX(-50%);
+                }
+            }
 
 
-.why-item {
-  flex: 1 1 25%;
-  max-width: 25%;
-  padding: 30px 20px;
-  box-sizing: border-box;
-  border-left: 1px solid #ccc;
-}
 
-.why-item:first-child {
-  border-left: none;
-}
+            /* पूरे सेक्शन का कंटेनर */
+            .experience-section {
+                background-color: #121212;
+                /* डार्क बैकग्राउंड कलर */
+                padding: 80px 20px;
+                /* ऊपर-नीचे और दाएं-बाएं स्पेस */
+                text-align: center;
+                font-family: 'Roboto', sans-serif;
+                /* डिफ़ॉल्ट फॉन्ट */
+            }
 
-.icon {
-  font-size: 40px;
-  color: #555;
-  margin-bottom: 20px;
-}
+            /* मुख्य टाइटल */
+            .experience-section .section-title {
+                font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+                color: #FFFFFF;
+                font-size: 2rem;
+                /* फॉन्ट का साइज */
+                letter-spacing: 3px;
+                /* अक्षरों के बीच की जगह */
+                text-transform: uppercase;
+                /* सारे अक्षर बड़े */
+                margin-bottom: 10px;
+            }
 
-.why-item p {
-  font-size: 16px;
-  margin-bottom: 10px;
-}
+            /* सब-टाइटल */
+            .experience-section .section-subtitle {
+                color: #a0a0a0;
+                /* हल्का ग्रे कलर */
+                font-size: 1rem;
+                margin-bottom: 50px;
+                /* नीचे की तरफ स्पेस */
+            }
 
-.why-item a {
-  color: red;
-  font-weight: bold;
-  text-decoration: none;
-}
+            /* कार्ड्स का ग्रिड */
+            .cards-grid {
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+                /* कार्ड्स के बीच में गैप */
+                flex-wrap: wrap;
+                /* यह सुनिश्चित करता है कि छोटी स्क्रीन पर कार्ड्स एक के नीचे एक आ जाएं */
+            }
 
-@media screen and (max-width: 600px) {
-  .why-item {
-    max-width: 100%;
-    flex: 1 1 100%;
-    border-left: none;
-    border-top: 1px solid #ccc;
-  }
-
-  .why-item:first-child {
-    border-top: none;
-  }
-
-  .why-container {
-    border: none;
-  }
-}
-</style>
+            /* हर एक कार्ड की स्टाइलिंग */
+            .location-card {
+                max-width: 360px;
+                /* कार्ड की अधिकतम चौड़ाई */
+                width: 100%;
+                overflow: hidden;
+                /* ज़ूम इफ़ेक्ट के लिए */
+            }
 
 
-<img src="img/gif.gif" style="width:100%; display:block;"/>
+            /* कार्ड के अंदर की इमेज */
+            .location-card img {
+                width: 100%;
+                height: auto;
+                display: block;
+                /* इमेज के नीचे का एक्स्ट्रा स्पेस हटाने के लिए */
+            }
+        </style>
 
-</main>
-<img src="fotter.png" style="width:100%"/>
+        <br>
+        <div class="image-container">
+            <img src="img/yatinsir.png" alt="Yattin Sir" class="responsive-img"
+                style="width: 80%;display: block;margin: auto;">
+        </div>
+        <br>
+        <!-- Include Font Awesome CDN in your <head> -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+        <section class="why-section">
+            <h3>WHY</h3>
+            <h2><img src="img/logofcl.png" style="width:100px;position: relative;top: -2px;" /> WIRE & CABLE</h2>
+
+            <div class="why-container">
+                <div class="why-item">
+                    <div class="icon"><i class="fas fa-certificate"></i></div>
+                    <p> Engineered for Generations
+                        Built with advanced insulation & pure copper—designed to last across generations.
+                    </p>
+                    <a href="#">LEARN MORE</a>
+                </div>
+                <div class="why-item">
+                    <div class="icon"><i class="fas fa-tags"></i></div>
+                    <p>More Profits for Retailers
+                        Smartlypacked,exclusive bundles to boost shopkeepers margins.
+                    </p>
+                    <a href="#">LEARN MORE</a>
+                </div>
+                <div class="why-item">
+                    <div class="icon"><i class="fas fa-globe"></i></div>
+                    <p>Certified Safety through Patented technology,Zero Compromise on safety.
+                    </p>
+                    <a href="#">LEARN MORE</a>
+                </div>
+                <div class="why-item">
+                    <div class="icon"><i class="fas fa-shipping-fast"></i></div>
+                    <p>Pan-India Fast Delivery
+                        Ready inventory + priority shipping = No delay in your supply chain</p>
+                    <a href="#">LEARN MORE</a>
+                </div>
+            </div>
+        </section>
+
+        <style>
+            .why-section {
+                text-align: center;
+                padding: 40px 20px;
+                background: #f9f9f9;
+            }
+
+            .why-section h3 {
+                font-weight: normal;
+                color: #555;
+                margin-bottom: 10px;
+            }
+
+            .why-section h2 {
+                color: #e6bb14;
+                font-weight: bold;
+                display: flex;
+                justify-content: center;
+                align-items: baseline;
+            }
+
+            .why-container {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+
+            .why-item {
+                flex: 1 1 25%;
+                max-width: 25%;
+                padding: 30px 20px;
+                box-sizing: border-box;
+                border-left: 1px solid #ccc;
+            }
+
+            .why-item:first-child {
+                border-left: none;
+            }
+
+            .icon {
+                font-size: 40px;
+                color: #555;
+                margin-bottom: 20px;
+            }
+
+            .why-item p {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+
+            .why-item a {
+                color: red;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            @media screen and (max-width: 600px) {
+                .why-item {
+                    max-width: 100%;
+                    flex: 1 1 100%;
+                    border-left: none;
+                    border-top: 1px solid #ccc;
+                }
+
+                .why-item:first-child {
+                    border-top: none;
+                }
+
+                .why-container {
+                    border: none;
+                }
+            }
+        </style>
+
+
+        <img src="img/gif.gif" style="width:100%; display:block;" />
+
+    </main>
+    <img src="fotter.png" style="width:100%" />
 </body>
+
 </html>
