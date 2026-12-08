@@ -387,6 +387,7 @@
             padding:10px 16px;
         }
     </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
     <link rel="stylesheet" href="css/site-updates.css">
     <script src="css/site-updates.js" defer></script>
 </head>
@@ -465,19 +466,19 @@
 		<div class="scrolling-bar">
   <div class="scrolling-track">
     <span>ROHS COMPLIANCE</span>
-    <span>99.97% PURE COPPER</span>
+    <span>99.997% PURE COPPER</span>
     <span>REGISTERED DESIGN PACKAGING</span>
     <span>PATENTED TECHNOLOGY</span>
     <span>ROHS COMPLIANCE</span>
-    <span>99.97% PURE COPPER</span>
+    <span>99.997% PURE COPPER</span>
     <span>REGISTERED DESIGN PACKAGING</span>
     <span>PATENTED TECHNOLOGY</span>
     <span>ROHS COMPLIANCE</span>
-    <span>99.97% PURE COPPER</span>
+    <span>99.997% PURE COPPER</span>
     <span>REGISTERED DESIGN PACKAGING</span>
     <span>PATENTED TECHNOLOGY</span>
     <span>ROHS COMPLIANCE</span>
-    <span>99.97% PURE COPPER</span>
+    <span>99.997% PURE COPPER</span>
     <span>REGISTERED DESIGN PACKAGING</span>
     <span>PATENTED TECHNOLOGY</span>
   </div>

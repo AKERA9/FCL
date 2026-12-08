@@ -181,7 +181,7 @@ Slider End -->
         <a href="hot.php" class="bento-card bento-sparkshield bento-col-5 bento-row-2">
             <div>
                 <h3 class="bento-title">Registered Design Packaging. </h3>
-                <p class="bento-desc">99.97% Pure Copper with fire protection up to 250&deg;C &amp; registered smart-pull packaging.</p>
+                <p class="bento-desc">99.997% Pure Copper with fire protection up to 250&deg;C &amp; registered smart-pull packaging.</p>
             </div>
             <img src="img/sparkshield-box.png" alt="FCL Sparkshield+ Wire Coil &amp; Box" class="bento-product-img">
             <h4 class="bento-title bento-sparkshield-label">Sparkshield+</h4>
@@ -281,8 +281,8 @@ Slider End -->
 }
 
 .brand-section .main-heading {
-    font-family: fantasy;
-    font-weight: normal;
+    font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+    font-weight: 400;
     font-size: clamp(2.2rem, 4.5vw, 3.6rem);
     color: #1a1a1a;
     margin: 4px 0 14px 0;
@@ -356,7 +356,7 @@ Slider End -->
 
 /* मुख्य टाइटल */
 .experience-section .section-title {
-    font-family: fantasy; /* इमेज जैसा दिखने वाला फॉन्ट */
+    font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
     color: #FFFFFF;
     font-size: 2rem; /* फॉन्ट का साइज */
     letter-spacing: 3px; /* अक्षरों के बीच की जगह */

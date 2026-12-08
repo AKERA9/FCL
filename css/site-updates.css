@@ -1,4 +1,5 @@
 /* Single-row white desktop header, clean mobile header, open search, support icon, WIRES & CORDS dropdown, hero & WhatsApp */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
 
 @media (min-width: 753px) {
     body {
@@ -259,12 +260,12 @@
 
 .hero-content h1 {
     margin: 0;
-    font-family: fantasy;
-    font-size: clamp(32px, 4.4vw, 62px);
+    font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+    font-size: clamp(24px, 3.8vw, 56px);
     line-height: 1.18;
-    font-weight: normal;
+    font-weight: 400;
     color: #1a1a1a;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
 }
 
@@ -638,6 +639,9 @@
     }
     #desktop-search-container.active {
         width: 100px;
+    }
+    .hero-content h1 .hero-line {
+        white-space: normal;
     }
 }
 
